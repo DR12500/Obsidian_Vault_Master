@@ -9,3 +9,4 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - suitable weights, summarizing the local geometric and topological information in the data, is the typical input to a non-linear dimension reduction algorithm
 ## Two ways to define neighbors
 - radius-neighbor graph
+- k-nearest neighbor
