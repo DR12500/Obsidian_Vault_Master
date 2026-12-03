@@ -1,3 +1,5 @@
 Marina Meila, Hanyu Zhang, [2311.03757](https://arxiv.org/pdf/2311.03757)
 
 Table 1: Three main paradigms for non-linear dimension reduction might be useful
+
+# A manifold learning algorithm can be thought as a mapping F of xi ∈ RD to yi ∈ Rm. The embedding dimension m is usually much smaller than D but could be higher than the intrinsic dimension d. In the regime that P is supported exactly on M, and sample size n →∞,avalid manifold learning algorithm F should converge to a smooth embedding function F. This implies that the algorithm should be guaranteed to recover the manifold M , regardless of the shape of M.
