@@ -1,0 +1,31 @@
+# Thesis findings (map of results)
+
+*Kept by Claude, one line per finding; updated whenever a thread with a result closes. Started 2026-12-03 (D014). Evidence = experiment folder in `~/Master_thesis/experiments/` (README + results.json); thread = file in `~/Master_thesis/discussions/`.*
+
+Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
+
+## Baseline: supervised manifold steering (Wurgaft et al. 2026, arXiv 2605.05115)
+- ✅ **The paper's results are reproduced** on all four language tasks (weekdays, months, letters, ages), every number within one standard error (E_BC curve vs. line, isometry, months pullback). Evidence: D003, E11, E17, E19 · thread D007.
+- ✅ **Weekdays config detail:** causalab adds 29 non-centroid pairs by default, which raises the straight-line E_BC (1.40 vs. 0.93); compare with the paper on centroid pairs only. Thread D003.
+
+## Label-free discovery (RQ1)
+- ✅ **The wording dominates the geometry:** mixed wordings form one cluster each and hide the circle. Evidence: E02, E03.
+- ✅ **Wordings can be separated without labels** (k-means on an early layer, h8/h12, ARI 1.00). Evidence: E10.
+- ✅ **The answer circle appears late** (from layer ~22–24 of 32); no label-free rule for choosing the layer worked. Evidence: E05, E09, E13.
+- 🟡 **Mid layers (14–20) carry a learned loop** that orders neither the answer nor the start value; what it encodes is open. Evidence: E15.
+- ✅ **Offsets must stay within one cycle,** otherwise the months circle breaks. Evidence: E08.
+- 🟡 **Coordinates:** the Isomap angle orders the answers well (7/7, 12/12); the circular coordinate from cohomology works for months, poorly for weekdays. Evidence: E07, E15.
+
+## Validating a loop (RQ2): see [[Loop test - specificity and nulls]]
+- ✅ **A loop test needs two comparisons:** "learned" (circle R² vs. 160 untrained models) **and** "real hole" (bar length vs. 200 Gaussian clouds), Bonferroni-corrected; then exactly the 3 strongest circles pass. Evidence: E20, E21 · thread D007_2_4.
+- ✅ **Circle R² alone is not specific:** on the paper's synthetic zoo it also finds "loops" in spheres, disks, flat helices. Evidence: E16, E18.
+
+## Wording robustness: see [[Wording robustness of supervised manifold steering]]
+- ✅ **The model is not equally good at all wordings** (weekdays .69/.63/.40/.13, months .89/.76/.56/.16 for wordings 0–3). Thread D012.
+- 🟡 **With labels, wording 2 has a real but weak answer circle that the label-free method misses.** Evidence: E22.
+- ✅ **The paper's supervised result reverses on wording 2:** steering along the curve is less natural than a straight line (weekdays 0.92 vs. 0.32; months 6.40 vs. 0.34). Months: the pipeline's first-token assumption fails ("It will be …"). Evidence: E23 · thread D012.
+- ⏳ **Months wording 2 with the answer prefix " It will be"** (separates the first-token problem from the geometry). Evidence: E24 · thread D012_1_1.
+- ⏳ **The supervised pipeline on wording 1** (closest to the paper's template). Evidence: E25 · thread D012_1_2.
+
+## Literature (checked)
+- ✅ **Slide-10 references verified:** all seven manifold-learning works are cited in Wurgaft et al. Sec. 8 "Fitting the geometry"; the "ladder" grouping is our own. PDFs #34–37 in `expose/sources/`. Thread D017.
