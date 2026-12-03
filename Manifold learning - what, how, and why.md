@@ -10,3 +10,5 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 ## Two ways to define neighbors
 - radius-neighbor graph
 - k-nearest neighbor
+### Linear local approximation
+### Principal curves and principal d-manifolds
