@@ -6,3 +6,6 @@
 
 ### technical
 - program, that turns bullet points in the draft to a full text in the submission expose
+
+### from LDA (merged 2026-12-03, D016; original in `unimportant or old/`)
+- look into LDA (Andrew Ng)
