@@ -25,3 +25,4 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 ### Neighbor embedding algorithms
 - (typically) iterative
 - starts with output of a one-shot algorithm
+- The presence of repulsion makes these algorithms robust to REP
