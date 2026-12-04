@@ -11,4 +11,6 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - radius-neighbor graph
 - k-nearest neighbor
 ### Linear local approximation
+- idea stems from PCA
+	- adapt it to data sampled from a curved manifold
 ### Principal curves and principal d-manifolds
