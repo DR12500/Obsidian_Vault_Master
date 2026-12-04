@@ -24,8 +24,9 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - ✅ **The model is not equally good at all wordings** (weekdays .69/.63/.40/.13, months .89/.76/.56/.16 for wordings 0–3). Thread D012.
 - 🟡 **With labels, wording 2 has a real but weak answer circle that the label-free method misses.** Evidence: E22.
 - ✅ **The paper's supervised result reverses on wording 2:** steering along the curve is less natural than a straight line (weekdays 0.92 vs. 0.32; months 6.40 vs. 0.34). Months: the pipeline's first-token assumption fails ("It will be …"). Evidence: E23 · thread D012.
-- ⏳ **Months wording 2 with the answer prefix " It will be"** (separates the first-token problem from the geometry). Evidence: E24 · thread D012_1_1.
-- ⏳ **The supervised pipeline on wording 1** (closest to the paper's template). Evidence: E25 · thread D012_1_2.
+- ✅ **Months wording 2 works again with the answer prefix " It will be":** accuracy 1.00, curve 0.39 vs. line 1.39, isometry 0.83. The E23 months reversal was the first-token problem. Evidence: E24 · thread D012_1_1.
+- ✅ **The paper's supervised result holds on wording 1** ("comes"): weekdays curve 0.35 vs. line 1.15, isometry 1.00, pullback 0.68 vs. 0.46; months 0.64 vs. 1.33. Evidence: E25 · thread D012_1_2.
+- 🟡 **So the supervised pipeline is wording-robust as long as the first output token is the answer** (weekdays w2 with an answer prefix not tested). Evidence: E23–E25 · thread D012.
 
 ## Literature (checked)
 - ✅ **Slide-10 references verified:** all seven manifold-learning works are cited in Wurgaft et al. Sec. 8 "Fitting the geometry"; the "ladder" grouping is our own. PDFs #34–37 in `expose/sources/`. Thread D017.

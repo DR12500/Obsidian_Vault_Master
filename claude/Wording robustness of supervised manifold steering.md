@@ -1,6 +1,6 @@
 # Wording robustness of supervised manifold steering
 
-*Written by Claude, 2026-12-03. Source thread: D012 (+ sub-threads D012_1_1, D012_1_2). Experiments: E22, E23, E24, E25 in `~/Master_thesis/experiments/`.*
+*Written by Claude, 2026-12-03, updated 2026-12-04. Source thread: D012 (+ sub-threads D012_1_1, D012_1_2). Experiments: E22, E23, E24, E25 in `~/Master_thesis/experiments/`.*
 
 ## Finding (D012, option c)
 The supervised manifold-steering result of Wurgaft et al. (arXiv 2605.05115) **depends on the prompt wording**. It holds for the paper's template ("Q: What day is {n} days after {X}?\nA:"), but on a natural rephrasing (wording 2: "Q: If today is {X}, what day will it be in {n} days?\nA:") it **reverses**: steering along the labelled curve is less natural than a straight line (E23, Llama-3.1-8B, layer 28).
@@ -22,5 +22,10 @@ The supervised manifold-steering result of Wurgaft et al. (arXiv 2605.05115) **d
 - Caveat: a low straight-line E_BC does not mean linear steering gives good answers; E_BC measures distance from the model's own (here mostly non-answer) outputs.
 
 ## Follow-ups (sub-threads of D012)
-- **D012_1_1 / E24:** months, wording 2, with the answer prefix " It will be" (so the first generated token is the month). Result: *pending*.
-- **D012_1_2 / E25:** the same pipeline on wording 1 ("What day comes …"), closest to the paper's template. Result: *pending*.
+- **D012_1_1 / E24:** months, wording 2, with the answer prefix " It will be" (so the first generated token is the month). **Result: the paper's result is back:** accuracy 1.00 (84/84), curve E_BC 0.39 vs. line 1.39 (t = −13.3), isometry 0.83 / 0.59 (wording 0: 0.37 vs. 1.08, isometry 0.89). So the months reversal in E23 was the first-token problem, not the geometry.
+- **D012_1_2 / E25:** the same pipeline on wording 1 ("What day comes …"), closest to the paper's template. **Result: the paper's result holds.** Weekdays: accuracy 0.90, curve 0.35 vs. line 1.15, isometry 1.00 / 0.92, pullback R² 0.68 vs. 0.46 (almost identical to wording 0). Months: accuracy 0.90, curve 0.64 vs. line 1.33, isometry 0.82 / 0.64 (works, a bit weaker than wording 0).
+
+## Conclusion (2026-12-04)
+- The supervised pipeline is **robust to wording as long as the model's first output token is the answer**: wording 0 and 1 work; wording 2 reverses, and for months adding " It will be" to the prompt fixes it.
+- For weekdays wording 2 the first token explains less (42/49 first tokens were already days); weekdays w2 with an answer prefix was not run.
+- Thesis use: one sentence on this limit of the method (it reads one output token), and a reminder to check the first token before comparing label-free methods against the baseline.
