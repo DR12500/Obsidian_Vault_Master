@@ -22,4 +22,5 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 ### One-shot algorithms
 - Isomap, DM and LTSA -> best understood as well as computationally scalable.
 	- main drawback of this class of algorithms is the Repeated Eigendirections Problem, which requires post-processing of the eigenvectors.
-### 
+### Neighbor embedding algorithms
+- (typically) iterative
