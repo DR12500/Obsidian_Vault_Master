@@ -16,3 +16,4 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 ### Principal curves and principal d-manifolds
 - Subspace Constrained Mean Shift (SCMS) algorithm
 - maps each xi to a point yi ∈ RD lying on the principal curve (or d-manifold)
+- Usually, the ridge does not coincide with the mean of the data; the bias depends on the curvature of the manifold: the density is higher on the “inside” of the curve. However, for their smoothing property, principal d-manifolds are remarkably useful in the analysis of manifold estimation in noise
