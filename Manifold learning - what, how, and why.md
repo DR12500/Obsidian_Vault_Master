@@ -24,3 +24,4 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 	- main drawback of this class of algorithms is the Repeated Eigendirections Problem, which requires post-processing of the eigenvectors.
 ### Neighbor embedding algorithms
 - (typically) iterative
+- starts with output of a one-shot algorithm
