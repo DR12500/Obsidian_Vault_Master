@@ -1,4 +1,4 @@
-## PROBABLY DELETE
+# PROBABLY DELETE
 [Paper](https://arxiv.org/pdf/2404.14082#cite.smilkov_smoothgrad_2017)
 short explanation:
 ### The Core Problem: Why Raw Gradients Fail
