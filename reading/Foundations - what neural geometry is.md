@@ -38,3 +38,34 @@
 - **Discussion:**
 	- we think our work raises interesting questions about whether individual SAE features are appropriate “[mediators](https://arxiv.org/pdf/2408.01416)”
 	- **Limitations:** It is unclear why we did not find more interpretable multi-dimensional features. We are unsure if we are failing to interpret some of the high-scoring multi-dimensional features, if most multi-dimensional features lie in dimensions higher than two, if our clustering technique is not powerful enough to find some features, or if there are truly not that many.
+
+## Causal model and interventions (from the former note *causal model* (moved 2026-12-09, D016))
+TODO
+https://arxiv.org/pdf/2605.05115
+- **Counterfactuals** are input pairs that differ only in one variable (e.g. "Monday + 2" vs. "Thursday + 2").
+- An **interchange intervention** runs the model on input A, copies the activations at one spot (layer, token position) from a run on input B into it, and checks whether the output changes the way the causal model predicts. If it does, that spot carries the variable.
+
+#### From the Bereska & Gavves review (moved from *Mechanistic Interpretability for AI Safety* (moved 2026-12-09, D016))
+##### Activation Patching
+**two directions**:
+- clean to corrupted (causal tracing)
+- corrupted to clean (resample ablation)
+##### Causal Abstraction
+- mathematical framework for mechanistic interpretability
+- methods: 
+	- [LIME](https://arxiv.org/pdf/2404.14082#cite.ribeiro_why_2016)
+	- [causal effect estimation](https://arxiv.org/pdf/2404.14082#cite.feder_causalm_2021)
+	- [causal mediation analysis](https://arxiv.org/pdf/2404.14082#cite.vig_investigating_2020)
+	- [iterated nullspace projection](https://arxiv.org/pdf/2404.14082#cite.ravfogel_null_2020)
+	- [circuit-based explanations](https://arxiv.org/pdf/2404.14082#cite.geiger_causal_2023)
+- [distributed alignment search](https://arxiv.org/pdf/2404.14082#cite.geiger_finding_2023) introduced gradient-based distributed interchange interventions, [extending causal abstraction to larger models](https://arxiv.org/pdf/2404.14082#cite.wu_interpretability_2023)
+- [Causal proxy models](https://arxiv.org/pdf/2404.14082#cite.wu_causal_2023), which address the challenge of counterfactual observations
+- Applications of causal abstraction:
+	- linguistic phenomena analysis([1](https://arxiv.org/pdf/2404.14082#cite.arora_causalgym_2024), [2](https://arxiv.org/pdf/2404.14082#cite.wu_causal_2022))
+	- [evaluation of interpretability methods](https://arxiv.org/pdf/2404.14082#cite.huang_ravel_2024)
+	- [improving performance through representation finetuning](https://arxiv.org/pdf/2404.14082#cite.wu_reft_2024) 
+	- [improving efficiency via model distillation](https://arxiv.org/pdf/2404.14082#cite.wu_causal_2022)
+##### Hypothesis Testing
+- [causal scrubbing](https://arxiv.org/pdf/2404.14082#cite.chan_causal_2022)
+- [Locally consistent abstractions](https://arxiv.org/pdf/2404.14082#cite.jenner_comparison_2023)
+

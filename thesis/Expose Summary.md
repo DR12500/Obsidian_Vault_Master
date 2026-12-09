@@ -11,7 +11,7 @@ Many concepts in LLMs are not single directions but curved, low-dimensional shap
 **In one sentence:** turn manifold steering from a supervised into an unsupervised method, so that it also works for concepts nobody has labelled (e.g. unordered ones like animals or countries).
 
 **Where the idea comes from:** Wurgaft et al. (2026), Future Work, "Fitting the geometry". Their spline fit needs ground-truth coordinates, and they write that "an unsupervised protocol would however significantly broaden the applicability of our methods". As a starting point they cite the manifold-learning literature: diffusion maps (Coifman & Lafon 2006), *Diffusion Geometry* (Jones 2024), *Computing Diffusion Geometry* (Jones & Lanners 2026) and Meilă & Zhang (2023).
-- The exposé uses diffusion maps, but it does **not** mention diffusion geometry yet.
+- The exposé uses diffusion maps, but it does **not** mention diffusion geometry yet (still true on 2026-12-09: no Jones citation in `expose_written.tex`).
 - From the abstracts only, diffusion geometry claims to be more robust to noise than persistent homology. It can compute geodesic distances, curvature and circular coordinates directly from data, so it could serve both the topology step and the coordinate step.
 
 ## Background (Section 3)
@@ -105,9 +105,4 @@ The hardest part is probably the step from 3 to 4: coordinates found without lab
 - **Other model families:** Gemma, Qwen, or Mamba, to test whether the results generalise.
 
 ## Still open
-- [ ] Work plan: "Month 5: Outlook, null tests" wording, and no slot for RQ4 yet
-- [ ] SAEBench: decide which metrics to use (RAVEL missing from the capability list)
-- [ ] Optional: short summary at the top of the exposé; one opening sentence per section
-- [ ] Read Jones 2024 / Jones & Lanners 2026 (diffusion geometry) and decide whether to add them to the exposé (pipeline + where the idea comes from)
-- [ ] Exposé: say more clearly how the thesis differs from MFA (local regions + jumping vs. global shape + moving along it)
-- [ ] Check whether the MFA paper cites Wurgaft et al. (the reference list was cut off when I read it)
+→ moved to [[Open tasks]] (moved 2026-12-09, D016)

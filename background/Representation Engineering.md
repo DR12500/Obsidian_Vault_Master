@@ -1,4 +1,4 @@
-[Paper](https://arxiv.org/pdf/2404.14082#cite.zou_representation_2023)
+[Paper](https://arxiv.org/abs/2310.01405) (Zou et al. 2023, sources #01; fixed 2026-12-09, D016: the old link pointed to Bereska & Gavves's citation of it: [review](https://arxiv.org/pdf/2404.14082#cite.zou_representation_2023))
 [github](https://github.com/andyzoujm/representation-engineering)
 Zou et al. introduced **Representation Engineering (RepE)** as "a top-down approach to AI transparency", drawing inspiration from cognitive neuroscience. Unlike RLHF (Reinforcement Learning from Human Feedback, which retrains model weights using reward data), RepE works on the model's representations, but the paper does not present it as a replacement for RLHF:
 
