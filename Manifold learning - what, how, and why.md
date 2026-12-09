@@ -2,7 +2,7 @@ Marina Meila, Hanyu Zhang, [2311.03757](https://arxiv.org/pdf/2311.03757)
 
 Table 1: Three main paradigms for non-linear dimension reduction might be useful
 
-# A manifold learning algorithm can be thought as a mapping F of xi ∈ RD to yi ∈ Rm. The embedding dimension m is usually much smaller than D but could be higher than the intrinsic dimension d. In the regime that P is supported exactly on M, and sample size n →∞,avalid manifold learning algorithm F should converge to a smooth embedding function F. This implies that the algorithm should be guaranteed to recover the manifold M , regardless of the shape of M.
+- A manifold learning algorithm can be thought as a mapping F of xi ∈ RD to yi ∈ Rm. The embedding dimension m is usually much smaller than D but could be higher than the intrinsic dimension d. In the regime that P is supported exactly on M, and sample size n →∞,avalid manifold learning algorithm F should converge to a smooth embedding function F. This implies that the algorithm should be guaranteed to recover the manifold M , regardless of the shape of M.
 - The Manifold Assumption itself is testable.
 
 # construction of a neighborhood graph
@@ -42,3 +42,6 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - All algorithms depend on hyperparameters:
 	- intrinsic dimension d or embedding dimension m, and k or r for the neighborhood scale
 	- Iterative algorithms often depend on additional parameters that control the repulsion (such are ρ in t-SNE), or the descent algorithm
+
+# Statistical basis of manifold learning
+- The output or result of manifold learning algorithms depends critically on algorithm parameters such as the type of neighborhood graph (k-nearest neighbor or radius neighbor), the neighborhood scale (k or r), and embedding dimension m (and intrinsic dimension d, in some cases).
