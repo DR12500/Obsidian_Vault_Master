@@ -52,3 +52,7 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - minimax rate for dimension estimation are between n^-2n and n^-(n/D+1) for a well-behaved manifold M.
 ## Estimating the Laplace-Beltrami operator
 - the Laplace-Beltrami operator ∆M serves as an important tool to understand the geometry of a manifold M
+- We have seen that the eigenvectors of ∆M can be used to embed the data in low dimensions by the DM algorithm. 
+- Furthermore, if enough eigenvectors are computed, the embedding becomes closer to an isometry
+- ∆M are used to measure the smoothness of a function to provide regularization in supervised and semi-supervised learning on manifolds
+- two types of convergence have been studied: pointwise and spectral convergence under the formulation of Berry & Harlim (2016)
