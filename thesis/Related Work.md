@@ -21,6 +21,7 @@ Literature check for [[unsupervised manifold steering]], done on 2026-11-11.
 - [ ] Oozeer et al., _Riemannian-Manifold Steering: Geometry-Aware Generative Autoencoders for Label-Free Steering_ (2026). [arXiv 2605.24942](https://arxiv.org/abs/2605.24942) (`oozeer2026riemannian`)
 	- Treats steering as geodesic computation, using the output-space Hellinger distance pulled back to activations through a learned encoder.
 	- No labelled centroids or per-prompt labels, but the encoder is trained on a small **concept-token schema** (schema-supervised).
+	- Oozeer et al.'s main method (GAGA-Out) is schema-supervised: it needs a chosen set of concept tokens but no per-prompt labels. Their fully unsupervised variant (GAGA-PHATE, §6.1) gives a geometrically sensible geodesic, but it does not steer the model. *(added 2026-12-09, D016; see also [[methodology_guidance]])*
 	- **Closest competitor for the steering half.**
 - [ ] Appapogu et al., _MAxBench_ (2026). [arXiv 2609.13072](https://arxiv.org/abs/2609.13072) (`appapogu2026maxbench`)
 	- Its non-linear (spline) method only works for ordered concepts with all values known; extending it to unordered concepts is left to future work.
@@ -36,6 +37,6 @@ Literature check for [[unsupervised manifold steering]], done on 2026-11-11.
 | Wurgaft et al. | no | yes | supervised manifolds only |
 | Bhalla et al. | yes | yes | no |
 | SMIXAE | yes | yes | no (future work) |
-| Oozeer et al. | partly (schema) | yes | yes |
+| Oozeer et al. | partly (schema; the unsupervised GAGA-PHATE variant does not steer) | yes | yes |
 | MAxBench spline | no | yes (ordered concepts) | yes |
 | **This thesis** | **yes** | **yes** | **yes** |
