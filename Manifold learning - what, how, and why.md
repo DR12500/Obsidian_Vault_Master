@@ -31,3 +31,14 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - popular heuristic method (covered by the repo)
 ### T-SNE
 - can emulate a variety of other algorithms
+
+### etc.
+
+## Summary of embedding algorithms
+- for the moment, neighbor embedding algorithms remain heuristic for ML, while they remain useful for visualization, and clustering
+- Neither type of algorithm guarantees against local singularities
+- Currently, it is not known how these can be reliably detected or avoided
+- all algorithms distort distances except in special cases
+- All algorithms depend on hyperparameters:
+	- intrinsic dimension d or embedding dimension m, and k or r for the neighborhood scale
+	- 
