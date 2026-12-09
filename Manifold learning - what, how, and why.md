@@ -66,3 +66,4 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 ## Manifold learning for visualization
 - One pitfall is that when data are mapped into m = 2 or 3 dimensions, for visualization, without an estimation of the intrinsic dimension d, the mapping may collapse together regions of the data that are not close in the original manifold
 - A second pitfall is the presence of artifacts – interesting geometric features caused by the embedding algorithm but not supported by the data.
+- Before assigning scientific meaning to these features, a researcher should examine whether they are stable, by repeating the embedding with different initial points, algorithms, and algorithm parameters, as well as by perturbing or resampling the original data.
