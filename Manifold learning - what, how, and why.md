@@ -61,3 +61,8 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 ## Manifold learning in statistics
 - graph Laplacians, such as L and L norm can generate smoothness functionals; given a function f : M → R, and its values on the data points f = [f(xi)]n i=1, the value 1 2 ⟨Lf, f⟩ approximates the L 2 norm ∥∇f∥ 2 2 on the manifold. This can be used as a regularizer in supervised or semi-supervised learning
 - If L norm is used instead of L, then the smoothness is measured w.r.t. sampling distribution on M.
+- Manifold learning by DM is closely related to spectral clustering as both map the data to low dimensions by the eigenvectors of a Laplacian
+- For clustering, it is preferable to use L rw the random walks Laplacian, which takes into account the data density and will exaggerate the clusters
+## Manifold learning for visualization
+- One pitfall is that when data are mapped into m = 2 or 3 dimensions, for visualization, without an estimation of the intrinsic dimension d, the mapping may collapse together regions of the data that are not close in the original manifold
+- A second pitfall is the presence of artifacts – interesting geometric features caused by the embedding algorithm but not supported by the data.
