@@ -41,4 +41,4 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - all algorithms distort distances except in special cases
 - All algorithms depend on hyperparameters:
 	- intrinsic dimension d or embedding dimension m, and k or r for the neighborhood scale
-	- 
+	- Iterative algorithms often depend on additional parameters that control the repulsion (such are ρ in t-SNE), or the descent algorithm
