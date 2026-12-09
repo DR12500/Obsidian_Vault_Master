@@ -56,3 +56,8 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 - Furthermore, if enough eigenvectors are computed, the embedding becomes closer to an isometry
 - ∆M are used to measure the smoothness of a function to provide regularization in supervised and semi-supervised learning on manifolds
 - two types of convergence have been studied: pointwise and spectral convergence under the formulation of Berry & Harlim (2016)
+
+# Applications of manifold learning
+## Manifold learning in statistics
+- graph Laplacians, such as L and L norm can generate smoothness functionals; given a function f : M → R, and its values on the data points f = [f(xi)]n i=1, the value 1 2 ⟨Lf, f⟩ approximates the L 2 norm ∥∇f∥ 2 2 on the manifold. This can be used as a regularizer in supervised or semi-supervised learning
+- If L norm is used instead of L, then the smoothness is measured w.r.t. sampling distribution on M.
