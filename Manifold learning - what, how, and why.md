@@ -45,3 +45,6 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 
 # Statistical basis of manifold learning
 - The output or result of manifold learning algorithms depends critically on algorithm parameters such as the type of neighborhood graph (k-nearest neighbor or radius neighbor), the neighborhood scale (k or r), and embedding dimension m (and intrinsic dimension d, in some cases).
+
+## Choosing the scale of neighborhood
+- The hidden constant factor in these results is not completely known, but they depend on the manifold volume, the curvature, and the injectivity radius τ
