@@ -48,3 +48,5 @@ Table 1: Three main paradigms for non-linear dimension reduction might be useful
 
 ## Choosing the scale of neighborhood
 - The hidden constant factor in these results is not completely known, but they depend on the manifold volume, the curvature, and the injectivity radius τ
+## Estimating the intrinsic dimension
+- minimax rate for dimension estimation are between n^-2n and n^-(n/D+1) for a well-behaved manifold M.
