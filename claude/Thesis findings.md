@@ -27,6 +27,8 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - ✅ **Months wording 2 works again with the answer prefix " It will be":** accuracy 1.00, curve 0.39 vs. line 1.39, isometry 0.83. The E23 months reversal was the first-token problem. Evidence: E24 · thread D012_1_1.
 - ✅ **The paper's supervised result holds on wording 1** ("comes"): weekdays curve 0.35 vs. line 1.15, isometry 1.00, pullback 0.68 vs. 0.46; months 0.64 vs. 1.33. Evidence: E25 · thread D012_1_2.
 - 🟡 **So the supervised pipeline is wording-robust as long as the first output token is the answer** (weekdays w2 with an answer prefix not tested). Evidence: E23–E25 · thread D012.
+- ✅ **The step-swappable wrapper reproduces the supervised pipeline** (weekdays 0.32 vs. 1.40, months 0.33 vs. 1.08). Evidence: E26 · thread D019.
+- 🟡 **The end metrics do not detect a wrong class order** when the same order feeds the activation and the output manifold (shuffled 0.39 vs. 1.26 ≈ correct 0.35 vs. 1.39; one permutation). The order step needs its own check. Evidence: E26 (d, e) · thread D019.
 
 ## Literature (checked)
 - ✅ **Slide-10 references verified:** all seven manifold-learning works are cited in Wurgaft et al. Sec. 8 "Fitting the geometry"; the "ladder" grouping is our own. PDFs #34–37 in `expose/sources/`. Thread D017.
