@@ -75,7 +75,6 @@ Mainly built to be run by a coding agent.
 
 ## 5. Repo map
 ```
-```
 causalab/causalab/                         the Python package (one level deeper than above)
 ├── tasks/
 │   ├── loader.py                          loads a task from its config ★
@@ -122,9 +121,8 @@ causalab/causalab/                         the Python package (one level deeper 
 └── io/                                    artifacts.py, nested_artifacts.py, configs.py, counterfactuals.py, pipelines.py, sklearn_pca.py
     └── plots/                             16 plotting modules (dual_manifold.py, pca_scatter.py, plot_3d_interactive.py, …)
 ```
-```
 
-For our comparison the core is: For our comparison the core is: `analyses/{activation_manifold,output_manifold,path_steering,pullback}/main.py` + `methods/{spline,scores}/`. A good first read is `analyses/activation_manifold/README.md`.
+For our comparison the core is: `analyses/{activation_manifold,output_manifold,path_steering,pullback}/main.py` + `methods/{spline,scores}/`. A good first read is `analyses/activation_manifold/README.md`.
 
 ## 6. Key points for our thesis (Claude, from D015)
 - **What each step produces:** your table has the questions, but not the outputs:
