@@ -7,6 +7,7 @@ also look at [[methodology_guidance]]
 - Public code: Goodfire causalab, manifold_steering branch.
 - Llama 3.1 8B fits on one 24–48 GB GPU; develop on a smaller model.
 - Reuses earlier ideas: persistent homology identifies the shape; Isomap or diffusion maps give intrinsic coordinates without labels.
+	- *Caveat (Claude, D020, from Meilă & Zhang 2023):* Isomap is exact only for flat, convex domains (Sec. 4.2.1); diffusion maps can give horseshoes, so a line can look like an open loop (Sec. 4.3). See [[Review - Meila Zhang 2023 Manifold learning]].
 
 **Research questions**
 
