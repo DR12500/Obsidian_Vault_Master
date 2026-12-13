@@ -13,3 +13,10 @@ doi:10.1016/j.acha.2006.04.006
 		- preserve local structure
 	- general framework based on diffusion processes
 	- family of mappings -> diffusion maps
+
+# Diffusion Maps
+## Diffusion Distances
+- three main interesting features of the diffusion distance:
+	- Since it reflects the connectivity of the data at a given scale, points are closer if they are highly connected in the graph. Therefore, this distance emphasizes the notion of a cluster. 
+	- The quantity Dt(x,y) involves summing over all paths of length t connecting x to y and y to x. As a consequence, this number is very robust to noise perturbation, unlike the geodesic distance. 
+	- From a machine learning point of view, the same observation allows us to conclude that this distance is appropriate for the design of inference algorithms based on the majority of preponderance: this distance takes into account all evidences relating x and y.
