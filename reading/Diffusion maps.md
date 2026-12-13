@@ -23,3 +23,6 @@ doi:10.1016/j.acha.2006.04.006
 
 **Dimensionality Reduction**
 - for a given time t, the number of eigenvectors used for parametrizing the data is equal to the number of eigenvalues to the powers of t that have a magnitude greater than a given threshold δ. Therefore, the dimensionality of the embedding depends on both t and the decay of the spectrum of P
+
+# Directed diffusions
+# Finite data set appr
