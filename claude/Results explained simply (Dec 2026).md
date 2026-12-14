@@ -24,11 +24,11 @@
 
 | Score | Question it answers | Good value |
 |---|---|---|
-| **Naturalness** (E_BC) | Do the answers stay like the model's normal answers while we steer? | **low** |
+| **Energy** (E_BC) | How far do the answers move away from the model's normal answers while we steer? | **low** = more natural |
 | **Isometry** | Do distances inside the model match distances between its answers? | close to 1 |
 | **Pullback R²** | If we ask for a certain path of answers, does the path inside the model follow the curve? | close to 1 |
 
-The paper's claim is: **the curve has a lower naturalness score than the line.**
+The paper's claim is: **steering along the curve is more natural than steering along the line.** In numbers: the curve has the *lower* energy (weekdays in the paper: 0.34 vs. 0.93).
 
 ---
 
@@ -39,14 +39,16 @@ The paper's claim is: **the curve has a lower naturalness score than the line.**
 - Correct: Monday → Tuesday → Wednesday → Thursday → Friday → Saturday → Sunday
 - Wrong: Friday → Wednesday → Tuesday → Thursday → Sunday → Saturday → Monday
 
+**Important:** this needed a special setting. Normally, for weekdays and months, the paper's method takes the order from the angle of the 7 (or 12) points on the circle, not from the labels. In that normal setting, our shuffle changed nothing at all. The table shows the special setting, where the order comes from the labels.
+
 **What we expected.** The wrong order should give clearly worse scores.
 
 **What happened.**
 
 | Weekdays | Correct order | Wrong order |
 |---|---|---|
-| Naturalness, curve (low = good) | 0.35 | 0.39 |
-| Naturalness, line | 1.39 | 1.26 |
+| Energy, curve (low = natural) | 0.35 | 0.39 |
+| Energy, line (low = natural) | 1.39 | 1.26 |
 | Isometry, curve | 1.00 | 1.00 |
 | Pullback R², curve | 0.68 | 0.88 |
 
@@ -72,7 +74,7 @@ The curve still looks good, although the order is wrong.
 | 1 | What day **comes** two days after Monday? |
 | 2 | If today is Monday, what day will it be in two days? |
 
-**What happened.** Naturalness, low = good. The better one is bold.
+**What happened.** Energy, low = natural. The better one is bold.
 
 | | Wording 0: curve / line | Wording 1: curve / line | Wording 2: curve / line |
 |---|---|---|---|

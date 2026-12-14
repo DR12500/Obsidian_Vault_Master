@@ -1,7 +1,7 @@
 # Fact sheet for the meeting on Wed 2026-12-16
 
 **Reading the numbers**
-- **E_BC** (naturalness): distance from the model's normal output behaviour while steering. **Lower is better.** Mean ± SE over 50 pairs.
+- **Energy E_BC:** distance from the model's normal output behaviour while steering. **Lower = more natural.** Don't call it a "naturalness score", because lower would then sound worse. Mean ± SE over 50 pairs.
 - **Isometry r:** do distances in the activations match distances in the output? 1 = perfectly.
 - **Curve** = steering along the fitted curve. **Line** = steering straight from start to end.
 - Everything is Llama 3.1 8B, layer 28, last token.
@@ -53,6 +53,7 @@
 - **Likely reason (not proven):** the wrong order goes into both the activation and the output curve, so they still match each other.
 - **Careful:** one shuffle only. Why the pullback goes up is not explained.
 - **If asked:** in causalab's default mode for weekdays and months, shuffling changes nothing at all. There the order comes from the angle of the class means, not from the labels. Labels still decide which points form a class.
+- **Correction to 25.11, slide 2:** it says the curve connects the points in their known order (labels). For weekdays and months the paper derives the order from the angle, "in an unsupervised manner" (App. A.3). Only letters and ages use the label order.
 - Source: E26
 
 ## Slide 4 · Evaluation and data
