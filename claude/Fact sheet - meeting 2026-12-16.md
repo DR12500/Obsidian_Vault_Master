@@ -68,6 +68,7 @@
 ## Slide 5 · Next: the order step (January)
 - **Isomap** (what we use): distance = the one shortest path through neighbouring points. **Diffusion maps:** all paths together, so possibly more robust. Expected from theory, not tested by us.
 - **Test case:** wording 2. With labels there is an ordered answer circle (weekdays 7/7, months 12/12). Isomap without labels finds only 3/7 and 3/12.
+- **Months is the fairer test on wording 2:** the answer explains 40 % of the spread between points, the start month 7 %. For weekdays the start day is stronger (13 % vs. 8 %), so a method may find the start days first.
 - **Careful:** 7/7 alone is weak evidence, since untrained models sometimes reach it too. On wording 2 they reached at most 4 of 7.
 - **From the survey (Meilă & Zhang):** the distortion of an embedding can be measured without labels. Candidate for the second scorer.
 - Source: E22, [[Review - Meila Zhang 2023 Manifold learning]]
