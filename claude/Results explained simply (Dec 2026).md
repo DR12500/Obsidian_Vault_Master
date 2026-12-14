@@ -36,6 +36,9 @@ The paper's claim is: **the curve has a lower naturalness score than the line.**
 
 **What we did.** The curve must connect the days in some order. We ran the method twice: once with the correct order, and once with the days in a random, wrong order.
 
+- Correct: Monday → Tuesday → Wednesday → Thursday → Friday → Saturday → Sunday
+- Wrong: Friday → Wednesday → Tuesday → Thursday → Sunday → Saturday → Monday
+
 **What we expected.** The wrong order should give clearly worse scores.
 
 **What happened.**
