@@ -31,6 +31,7 @@
 - **Careful:** the low line value on wording 2 does not mean that the line steers well. It only stays close to non-answers.
 - **If asked:** the 25.11 slide showed 0.92 for the weekdays line. 1.40 includes causalab's 29 extra pairs; 0.92 is without them.
 - **If asked:** accuracies are also higher than on 25.11 (weekdays wording 0: 0.69 then, 0.92 now). Then: 1 to 14 days ahead (months: 1 to 11). Now: only 1 to 7, as in causalab. On 1 to 7 the old data also gives 0.92 (months 0.99). For wording 2 the scoring differs too: then the best day or month name, now the first output token (months 0.77 vs. 0.08 on the same 84 prompts).
+- **Link to the paper:** our wording 2 is a concrete case of its open point "Moving from token to sequence-level outputs" (Sec. 8): the month comes a few words later than the method reads. This explains months, not weekdays.
 - Source: E02, E11, E23, E24, E25, D003
 
 ## Slide 3 · Main result: swapping steps (E26)
