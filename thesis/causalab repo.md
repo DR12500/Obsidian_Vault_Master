@@ -140,5 +140,5 @@ For our comparison the core is: `analyses/{activation_manifold,output_manifold,p
 
 ### (Claude) Added at closing, 2026-12-10
 - **Layer localization is not run in the real pipelines.** The demo scans layers 0, 8, 16, 18, 20, 24 (the `locate` default is all layers); every pipeline runner fixes the layer by hand: **28** of 32 on 8B, 77 (or 70) on 70B. This is a hidden supervised choice → backlog B13 (sensitivity check) and B14 (label-free layer choice), see [[Next Meeting]].
-- **Task performance also filters:** later steps use only the examples the model got right, judged against the labels. A label-free variant would use the model's own answer.
+- **Task performance does not filter** (corrected by Claude, 2026-12-14; the earlier version of this point was wrong): `baseline` only measures accuracy against the labels. The later steps use **all** prompts, also those the model got wrong. A function `filter_dataset` exists (`methods/filter.py`), but no pipeline step calls it.
 - **Don't execute `weekdays_geometry` on pascal:** its cells call `scripts/run_exp.sh` without `--slurm`, which would load the 8B model on the login node. Reading it is fine (30 of 32 cells have saved outputs).
