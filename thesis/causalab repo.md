@@ -5,8 +5,6 @@ repo: "~/Master_thesis/causalab, branch manifold_steering, commit 1b6f43a"
 
 # causalab repo: overview
 
-*Written by you in D015; structured by Claude on 2026-12-10 with as few content changes as possible. Claude's additions are marked* (Claude).
-
 ## 1. What it is
 Mainly built to be run by a coding agent.
 
@@ -124,8 +122,8 @@ causalab/causalab/                         the Python package (one level deeper 
 
 For our comparison the core is: `analyses/{activation_manifold,output_manifold,path_steering,pullback}/main.py` + `methods/{spline,scores}/`. A good first read is `analyses/activation_manifold/README.md`.
 
-## 6. Key points for our thesis (Claude, from D015)
-- **What each step produces:** your table has the questions, but not the outputs:
+## 6. Key points for our thesis
+- **What each step produces:
   - subspace = 64-dim PCA of the last-token activations at layer 28;
   - activation_manifold = class centroids + a spline through them;
   - output_manifold = the same for the output distributions;
