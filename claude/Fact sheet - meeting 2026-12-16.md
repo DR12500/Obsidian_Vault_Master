@@ -70,7 +70,7 @@
 - **Test case:** wording 2. With labels there is an ordered answer circle (weekdays 7/7, months 12/12). Isomap without labels finds only 3/7 and 3/12.
 - **Months is the fairer test on wording 2:** the answer explains 40 % of the spread between points, the start month 7 %. For weekdays the start day is stronger (13 % vs. 8 %), so a method may find the start days first.
 - **Careful:** 7/7 alone is weak evidence, since untrained models sometimes reach it too. On wording 2 they reached at most 4 of 7.
-- **New, first comparison (E28, 14 Dec):** how well does the found order match the true answer, on single points without labelled groups? 1 = perfect.
+- **New, first comparison (E28, 14 Dec):** how well does the found order match the true answer, on single points without labelled groups? **Higher is better** (1 = perfect), the opposite of the energy E_BC. All three methods work without labels, so this is not yet a comparison with the supervised version.
 
 | | Isomap | Diffusion maps | PCA |
 |---|---|---|---|
