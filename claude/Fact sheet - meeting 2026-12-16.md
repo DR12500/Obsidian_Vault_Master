@@ -66,12 +66,23 @@
 - Source: D018, `ROADMAP.md` §1a. These are proposals, not decisions.
 
 ## Slide 5 · Next: the order step (January)
-- **Isomap** (what we use): distance = the one shortest path through neighbouring points. **Diffusion maps:** all paths together, so possibly more robust. Expected from theory, not tested by us.
+- **Isomap** (what we use): distance = the one shortest path through neighbouring points. **Diffusion maps:** all paths together, so possibly more robust. Expected from theory; our first test (E28, below) shows this only for ages.
 - **Test case:** wording 2. With labels there is an ordered answer circle (weekdays 7/7, months 12/12). Isomap without labels finds only 3/7 and 3/12.
 - **Months is the fairer test on wording 2:** the answer explains 40 % of the spread between points, the start month 7 %. For weekdays the start day is stronger (13 % vs. 8 %), so a method may find the start days first.
 - **Careful:** 7/7 alone is weak evidence, since untrained models sometimes reach it too. On wording 2 they reached at most 4 of 7.
+- **New, first comparison (E28, 14 Dec):** how well does the found order match the true answer, on single points without labelled groups? 1 = perfect.
+
+| | Isomap | Diffusion maps | PCA |
+|---|---|---|---|
+| Ages | 0.99 | 0.98 | 0.96 |
+| Weekdays w0, 1–14 ahead / 1–7 ahead | 0.32 / 0.67 | 0.41 / 0.76 | 0.35 / 0.74 |
+| Months w0, 1–11 ahead / 1–7 ahead | 0.86 / 0.94 | 0.52 / 0.98 | 0.50 / 0.97 |
+| Months w2, 1–11 ahead / 1–7 ahead | 0.44 / 0.51 | 0.43 / 0.35 | 0.33 / 0.34 |
+
+- **Message:** no clear winner, and simple PCA is about as good. The prompts matter more than the method. Wording 2 is the open problem.
+- **Careful:** preliminary; the 1–7 numbers were added after seeing the first results. The "7/7" above averages the points by their true day first, which uses labels.
 - **From the survey (Meilă & Zhang):** the distortion of an embedding can be measured without labels. Candidate for the second scorer.
-- Source: E22, [[Review - Meila Zhang 2023 Manifold learning]]
+- Source: E22, E28, [[Review - Meila Zhang 2023 Manifold learning]]
 
 ## Bonus, only if finished · Does the layer matter? (E27, running)
 - Weekdays at layers 24, 26 and 30, compared with 28.

@@ -102,7 +102,7 @@ On wordings 0 and 1 the curve wins, as in the paper. On wording 2 it loses.
 ---
 
 ## What we don't have yet
-- **No new result without labels** from these weeks. That work starts in January with the order step.
+- **Only a first small result without labels** (E28, 14 Dec): Isomap and diffusion maps find the order about equally well, and simple PCA does too. Wording 2 is still unsolved. See [[Fact sheet - meeting 2026-12-16]], slide 5. The main work starts in January.
 - **The layer check** (E27: does it matter that we always use layer 28?) is waiting for a GPU.
 
 ## The story for Wednesday

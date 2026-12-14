@@ -14,7 +14,8 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - ✅ **The answer circle appears late** (from layer ~22–24 of 32); no label-free rule for choosing the layer worked. Evidence: E05, E09, E13.
 - 🟡 **Mid layers (14–20) carry a learned loop** that orders neither the answer nor the start value; what it encodes is open. Evidence: E15.
 - ✅ **Offsets must stay within one cycle,** otherwise the months circle breaks. Evidence: E08.
-- 🟡 **Coordinates:** the Isomap angle orders the answers well (7/7, 12/12); the circular coordinate from cohomology works for months, poorly for weekdays. Evidence: E07, E15.
+- 🟡 **Isomap vs. diffusion maps: no clear winner, and PCA is about as good** (single points, no labelled groups). Good only where the model knows the answer (1–7 ahead: months 0.94–0.98, weekdays 0.67–0.76); wording 2 unsolved. Evidence: E28 · thread D024.
+- 🟡 **Coordinates:** the Isomap angle orders the *group averages* well (7/7, 12/12; the averaging uses labels, see E28); the circular coordinate from cohomology works for months, poorly for weekdays. Evidence: E07, E15.
 
 ## Validating a loop (RQ2): see [[Loop test - specificity and nulls]]
 - ✅ **A loop test needs two comparisons:** "learned" (circle R² vs. 160 untrained models) **and** "real hole" (bar length vs. 200 Gaussian clouds), Bonferroni-corrected; then exactly the 3 strongest circles pass. Evidence: E20, E21 · thread D007_2_4.
