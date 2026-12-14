@@ -1,7 +1,5 @@
 # Fact sheet for the meeting on Wed 2026-12-16
 
-*Prepared by Claude on 2026-12-14 for writing the slides. Numbers are copied from the experiment READMEs named under "Source". This is not slide text.*
-
 **Reading the numbers**
 - **E_BC** (naturalness): distance from the model's normal output behaviour while steering. **Lower is better.** Mean ± SE over 50 pairs.
 - **Isometry r:** do distances in the activations match distances in the output? 1 = perfectly.
@@ -17,8 +15,7 @@
 - **Changed since last time:** RQ4 (concepts without an order) moved to the outlook.
 - Source: `ROADMAP.md`
 
-## Slide 2 · Wordings: answers the open question from 25.11
-*Last time: "Does the labelled pipeline itself work on wordings 1–3?" (Wording 3 was not run.)*
+## Slide 2 · Wordings
 
 | | Wording 0 (paper) | Wording 1 | Wording 2 | Wording 2 + " It will be" |
 |---|---|---|---|---|
