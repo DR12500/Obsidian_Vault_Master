@@ -26,13 +26,14 @@
 | curve / line | **0.37** / 1.08 | **0.64** / 1.33 | 6.40 / **0.34** | **0.39** / 1.39 |
 | isometry, curve | 0.89 | 0.82 | 0.07 | 0.83 |
 
-- **Why months fail on wording 2:** the pipeline reads only the first output token. In 70 of 84 prompts that is " It" ("It will be …").
+- **First-word problem on wording 2:** the pipeline reads only the first output token. For months that is " It" ("It will be …") in 70 of 84 prompts. For weekdays the top word is a day in 42 of 49 prompts, but only 37 % of the probability falls on days (wording 0: 74 %).
+- **Careful:** adding " It will be" fixed the months, but it repaired the first word *and* the order of the months. So we can't say yet which of the two was the cause.
 - **New (E29, 15 Dec): on wording 2 the fitted curve has the wrong order.** Only 2 of 6 (weekdays) and 2 of 12 (months) neighbours along the curve are right; on wording 0 all are. The paper's automatic order step fails here, because the circle is not in the top components. 7 of 10 curve paths pass a wrong day or month.
-- **Careful:** that this causes the curve to lose is likely, not proven. The test: give it the correct order and run again.
+- **Careful:** that this causes the curve to lose is likely, not proven. Two tests are queued, no results by the meeting: the correct order given (E30), and weekdays with " It will be" added (E31).
 - **Careful:** the line does not steer better on wording 2. The natural outputs there are so alike that even *not steering* costs only about 1.1 to 1.4 energy (wording 0: 10 to 13). The line still jumps from start to target.
 - **If asked:** the 25.11 slide showed 0.92 for the weekdays line. 1.40 includes causalab's 29 extra pairs; 0.92 is without them.
 - **If asked:** accuracies are also higher than on 25.11 (weekdays wording 0: 0.69 then, 0.92 now). Then: 1 to 14 days ahead (months: 1 to 11). Now: only 1 to 7, as in causalab. On 1 to 7 the old data also gives 0.92 (months 0.99). For wording 2 the scoring differs too: then the best day or month name, now the first output token (months 0.77 vs. 0.08 on the same 84 prompts).
-- **Link to the paper:** our wording 2 is a concrete case of its open point "Moving from token to sequence-level outputs" (Sec. 8): the month comes a few words later than the method reads. This explains months, not weekdays.
+- **Link to the paper:** our wording 2 is a concrete case of its open point "Moving from token to sequence-level outputs" (Sec. 8): the month comes a few words later than the method reads. This clearly affects months, and may also affect weekdays.
 - Source: E02, E11, E23, E24, E25, D003, E29
 
 ## Slide 3 · Main result: swapping steps (E26)
@@ -85,7 +86,7 @@
 - **From the survey (Meilă & Zhang):** the distortion of an embedding can be measured without labels. Candidate for the second scorer.
 - Source: E22, E28, [[Review - Meila Zhang 2023 Manifold learning]]
 
-## Bonus, only if finished · Does the layer matter? (E27, running)
+## Next, no result yet · Does the layer matter? (E27, queued)
 - Weekdays at layers 24, 26 and 30, compared with 28.
 - The paper's only stated reason for layer 28: "a late layer … to ensure that concept geometries are fully computed" (App. A.2).
 
@@ -96,5 +97,6 @@
 2. **Scoring:** one scorer with labels plus one without: convincing?
 3. **Layer:** is a fixed layer fine if we test its sensitivity, or should layer choice be its own step?
 4. **Data:** is letters as the held-out test enough?
+5. **What counts as unsupervised:** may a method know the words in the question (start day and number), but not the answer? *Why we ask:* Engels et al. 2025 (App. K, Mistral 7B) subtract the effect of these two words, and a clear answer circle appears. This could help on our wording 2, where the circle is hidden. *Careful:* the two words together determine the answer.
 
 *If there is time:* may clustering be told the number of classes (7 or 12)? Is the added " It will be" hidden supervision?
