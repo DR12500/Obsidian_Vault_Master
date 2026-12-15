@@ -85,9 +85,9 @@ On wordings 0 and 1 the curve wins, as in the paper. On wording 2 it loses.
 
 **Why, for months.** The method looks only at the **first word** of the answer. On wording 2 the model usually starts with "**It** will be …", so the method reads "It" instead of a month. When we put "It will be" at the end of the question, the model answers with the month right away, and the curve wins again (0.39 / 1.39).
 
-**Why, for weekdays?** Still open. There the first word is usually a day, and the curve loses anyway.
+**New on 15 Dec (E29): the curve has the wrong order on wording 2.** It visits the days as Friday, Thursday, Saturday, Wednesday, Sunday, Tuesday, Monday, and the months are mixed up too. So steering "along the curve" passes wrong days. This is the likely reason why the curve loses, for weekdays and partly for months.
 
-**How sure are we?** Solid for months. Open for weekdays on wording 2.
+**How sure are we?** The first-word problem is solid for months. The wrong order is measured; that it makes the curve lose still needs a test.
 
 ---
 

@@ -27,12 +27,13 @@
 | isometry, curve | 0.89 | 0.82 | 0.07 | 0.83 |
 
 - **Why months fail on wording 2:** the pipeline reads only the first output token. In 70 of 84 prompts that is " It" ("It will be …").
-- **Careful:** for weekdays the cause is not settled. 42 of 49 first tokens are days, and the curve still loses.
-- **Careful:** the low line value on wording 2 does not mean that the line steers well. It only stays close to non-answers.
+- **New (E29, 15 Dec): on wording 2 the fitted curve has the wrong order.** Only 2 of 6 (weekdays) and 2 of 12 (months) neighbours along the curve are right; on wording 0 all are. The paper's automatic order step fails here, because the circle is not in the top components. 7 of 10 curve paths pass a wrong day or month.
+- **Careful:** that this causes the curve to lose is likely, not proven. The test: give it the correct order and run again.
+- **Careful:** the line does not steer better on wording 2. The natural outputs there are so alike that even *not steering* costs only about 1.1 to 1.4 energy (wording 0: 10 to 13). The line still jumps from start to target.
 - **If asked:** the 25.11 slide showed 0.92 for the weekdays line. 1.40 includes causalab's 29 extra pairs; 0.92 is without them.
 - **If asked:** accuracies are also higher than on 25.11 (weekdays wording 0: 0.69 then, 0.92 now). Then: 1 to 14 days ahead (months: 1 to 11). Now: only 1 to 7, as in causalab. On 1 to 7 the old data also gives 0.92 (months 0.99). For wording 2 the scoring differs too: then the best day or month name, now the first output token (months 0.77 vs. 0.08 on the same 84 prompts).
 - **Link to the paper:** our wording 2 is a concrete case of its open point "Moving from token to sequence-level outputs" (Sec. 8): the month comes a few words later than the method reads. This explains months, not weekdays.
-- Source: E02, E11, E23, E24, E25, D003
+- Source: E02, E11, E23, E24, E25, D003, E29
 
 ## Slide 3 · Main result: swapping steps (E26)
 **A. Our wrapper reproduces the baseline**
