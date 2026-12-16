@@ -107,7 +107,7 @@ All our scores (energy, isometry, pullback) use labels somewhere, which gives th
 ### Which layer?
 - Llama has 32 layers. We read and steer at layer 28 because the paper does.
 - The paper only says it uses "a late layer" so that the geometry is fully computed. It shows no other layers for our tasks.
-- In our tests, weekdays and months are in the right order only from layer 24–26 on. There is already a circle from around layer 14, but not in the order of the answers (E13).
+- In our label-free tests (wordings 0 and 1), weekdays and months come into the right order at around layers 21–25 and mostly stay that way, including at layer 28 (E05, E09). There is already a circle from around layer 13, but not in the order of the answers (E13).
 - We tried to pick the layer without labels, but ended up at 14–16, which is too early.
 - Next: repeat the weekdays run at layers 24, 26 and 30 (E27, in the queue).
 
