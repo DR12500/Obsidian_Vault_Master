@@ -115,5 +115,3 @@ All our scores (energy, isometry, pullback) use labels somewhere, which gives th
 - For each comparison we report the difference in percent and the standard deviation.
 - We develop on weekdays and ages. Letters stay untouched until the final test, months are a second check.
 
-## 6. Papers
-I read the survey by Meilă & Zhang and the diffusion maps paper by Coifman & Lafon. We added three ideas from the survey to the backlog.
