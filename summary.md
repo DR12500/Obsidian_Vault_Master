@@ -2,7 +2,7 @@
 
 ## 1. causalab repo
 - The repo has unit tests in `tests/` (causal model, counterfactuals, featurizers, a smoke test).
-- Every run writes `metadata.json` with the resolved config. Compare it with what was planned: task, model, layer, template, number of examples.
+- Every run writes `metadata.json` with the resolved config. Results are in an experiment folder
 
 ### Demos
 #### causal_model_demo
