@@ -9,6 +9,7 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - ✅ **Weekdays config detail:** causalab adds 29 non-centroid pairs by default, which raises the straight-line E_BC (1.40 vs. 0.93); compare with the paper on centroid pairs only. Thread D003.
 
 ## Label-free discovery (RQ1)
+- 🟡 **A closed curve through the single points, without groups, passes all days and months in the right order on wordings 0 and 1** (none of 5 untrained models does). Our full test is passed only for months (distance 0.44–0.49); weekdays just miss it (0.54–0.56, limit 0.50). Very sensitive to the smoothing width; wording 2 fails; no steering yet. Evidence: E37 · thread D025.
 - 🟡 **On wordings 0 and 1, grouping by the model's own answer gives the same order as the correct answers** (weekdays 7/7, months 12/12; groupings agree 90–99 %). On wording 2 they differ (67–77 %). Steering not tested yet. Evidence: E36 · thread D025.
 - ✅ **The wording dominates the geometry:** mixed wordings form one cluster each and hide the circle. Evidence: E02, E03.
 - ✅ **Wordings can be separated without labels** (k-means on an early layer, h8/h12, ARI 1.00). Evidence: E10.
