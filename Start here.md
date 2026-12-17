@@ -17,6 +17,7 @@
 | see Claude's check of a paper note | [[Review - Coifman Lafon 2006 Diffusion maps]] · [[Review - Meila Zhang 2023 Manifold learning]] |
 | see which **unsupervised methods** exist | [[Unsupervised methods per step]] |
 | understand the **scores** | [[What each score measures]] |
+| see the **tables for scoring and data** | [[Plan tables - scoring and data]] |
 | start a **new paper note** | [[Paper note template]] |
 | see **what is left to do** | [[Open tasks]] |
 | recall the **topic and related work** | [[Expose Summary]] · [[Related Work]] · [[unsupervised manifold steering]] |

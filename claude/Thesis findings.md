@@ -22,6 +22,7 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - ✅ **Circle R² alone is not specific:** on the paper's synthetic zoo it also finds "loops" in spheres, disks, flat helices. Evidence: E16, E18.
 
 - 🟡 **The supervised weekdays result depends on the layer:** at layer 26 the curve does not beat the line (energy 1.33 vs. 1.42, p = 0.44; isometry 0.47; layer 28: 0.32 vs. 1.40, 0.99). causalab found no circle there; whether the layer or this check is to blame is being tested (E33). Evidence: E27 · thread D022.
+- 🟡 **For weekdays, the circle check is the weak point, not (only) the layer:** at layers 23 and 25 the days are in the right order (7/7), but causalab's check rejects the circle because the oval is too flat (limit 45 %); from 27 on it passes. The answer's share of the spread jumps from 1 % (layer 17) to 33 % (21), which fits Feucht et al. 2026 (answer after layer 18, circle from 22–25). Layer 26 itself is tested in E33. Months: order of averages is no evidence (untrained models also 12/12). Evidence: E35 · thread D022.
 
 ## Wording robustness: see [[Wording robustness of supervised manifold steering]]
 - ✅ **The model is not equally good at all wordings** (weekdays .69/.63/.40/.13, months .89/.76/.56/.16 for wordings 0–3). Thread D012.
@@ -33,6 +34,7 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - 🟡 **So the supervised pipeline is wording-robust as long as most of the first-token probability falls on the possible answers** (*sharpened 2026-12-15*). The curve won in the runs with a share of 0.69–0.86 and lost with 0.22–0.37, where weekdays w2 still had a day as top word in 42/49 prompts. Wording 1's share was not computed. A pattern, not a proven cause; weekdays w2 with the prefix is queued (E31). Evidence: E23–E25, E29 · threads D012, D026.
 - ✅ **The step-swappable wrapper reproduces the supervised pipeline** (weekdays 0.32 vs. 1.40, months 0.33 vs. 1.08). Evidence: E26 · thread D019.
 - 🟡 **The end metrics do not detect a wrong class order** when the same order feeds the activation and the output manifold (shuffled 0.39 vs. 1.26 ≈ correct 0.35 vs. 1.39; one permutation). The order step needs its own check. Evidence: E26 (d, e) · thread D019.
+- 🟡 **The energy measures agreement with its ruler, not whether the order is right** (*sharpens the line above, 2026-12-17*). In E26 (e) curve and ruler shared the same wrong order. With a ruler in the correct order, the wrong curve scores 0.97 vs. 0.35 for the correct one (line 0.92); stricter energy 11.7 vs. 0.47 (expected by construction). So: the same, correctly ordered ruler for all versions. One shuffle, weekdays; reviewed. Evidence: E34 · thread D019.
 
 ## Literature (checked)
 - ✅ **Slide-10 references verified:** all seven manifold-learning works are cited in Wurgaft et al. Sec. 8 "Fitting the geometry"; the "ladder" grouping is our own. PDFs #34–37 in `expose/sources/`. Thread D017.
