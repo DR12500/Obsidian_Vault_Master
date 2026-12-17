@@ -21,6 +21,8 @@ Status: ✅ established · 🟡 preliminary / partly checked · ⏳ running
 - ✅ **A loop test needs two comparisons:** "learned" (circle R² vs. 160 untrained models) **and** "real hole" (bar length vs. 200 Gaussian clouds), Bonferroni-corrected; then exactly the 3 strongest circles pass. Evidence: E20, E21 · thread D007_2_4.
 - ✅ **Circle R² alone is not specific:** on the paper's synthetic zoo it also finds "loops" in spheres, disks, flat helices. Evidence: E16, E18.
 
+- 🟡 **The supervised weekdays result depends on the layer:** at layer 26 the curve does not beat the line (energy 1.33 vs. 1.42, p = 0.44; isometry 0.47; layer 28: 0.32 vs. 1.40, 0.99). causalab found no circle there; whether the layer or this check is to blame is being tested (E33). Evidence: E27 · thread D022.
+
 ## Wording robustness: see [[Wording robustness of supervised manifold steering]]
 - ✅ **The model is not equally good at all wordings** (weekdays .69/.63/.40/.13, months .89/.76/.56/.16 for wordings 0–3). Thread D012.
 - 🟡 **With labels, wording 2 has a real but weak answer circle that the label-free method misses.** Evidence: E22.
