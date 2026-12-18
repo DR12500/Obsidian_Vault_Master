@@ -62,6 +62,42 @@ number   ───┘
 - **Two more scores:** *isometry* (do distances inside the model match distances between its answers? 1 = perfectly) and *pullback* (if we ask for a path of answers, does the path inside the model follow the curve?).
 - **Weak spot:** the energy only asks "is this a normal answer?", not "is it the right day at this step?".
 
+### The two phases, step by step
+In phase 1 we only **read** the model's inner state, in phase 2 we **overwrite** it. Both happen at layer 28, at the last token (the ":" in "A:"). There the finished answer is stored, not the start day.
+
+| | Phase 1: draw the curve | Phase 2: steer |
+|---|---|---|
+| **Question** | many different ones | stays the same along the whole path |
+| **Inner state** | read | overwritten with a point on the path |
+| **Result** | 7 points and a curve through them | a probability for each day, at every step |
+
+**Phase 1: draw the curve**
+1. Ask 49 questions (7 start days × 7 numbers).
+2. Read the inner state for each one. One question = one point.
+3. Sort the points by their correct answer. "Three days after Monday" and "one day after Wednesday" both go into the Thursday group. **This step needs the correct answers.**
+4. Average each group. This gives 7 points, one per answer. The Saturday point means "the answer is Saturday", not "the question contains Saturday".
+5. Draw a smooth closed curve through the 7 points.
+
+**Phase 2: steer, e.g. from Monday to Thursday**
+1. Ask one question. It stays the same.
+2. Stop at layer 28 and overwrite the state with a point on the path.
+3. Let the last layers run and read the probability of each day.
+4. Repeat this for 50 points from Monday to Thursday, and with 16 different questions.
+
+**Example:** the question is "What day is three days after Monday?" (Thursday). If we put in the Saturday point, the model should say Saturday, not Tuesday: we replace the finished answer, and nothing is calculated after that.
+
+**What the output looks like** (invented numbers, only to show the idea):
+
+| Point on the path | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|---|---|---|---|---|---|---|
+| Start | **95 %** | 3 % | 0 % | 0 % | 0 % | 0 % | 2 % |
+| Between Mon and Tue | **50 %** | **48 %** | 1 % | 0 % | 0 % | 0 % | 1 % |
+| At Tuesday | 2 % | **95 %** | 3 % | 0 % | 0 % | 0 % | 0 % |
+| End | 0 % | 0 % | 3 % | **95 %** | 2 % | 0 % | 0 % |
+
+- **Good curve:** the probability moves from one day to its neighbour.
+- **Bad path:** for example 30 % Monday and 30 % Thursday halfway, with Tuesday and Wednesday skipped. This gives a high energy.
+
 ## 3. Results
 
 ### Other wordings (E23, E24, E25, E29)
