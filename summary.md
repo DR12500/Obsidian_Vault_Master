@@ -145,7 +145,20 @@ All our scores (energy, isometry, pullback) use labels somewhere, which gives th
 - The paper only says it uses "a late layer" so that the geometry is fully computed. It shows no other layers for our tasks.
 - In our label-free tests (wordings 0 and 1), weekdays and months come into the right order at around layers 21–25 and mostly stay that way, including at layer 28 (E05, E09). There is already a circle from around layer 13, but not in the order of the answers (E13).
 - We tried to pick the layer without labels, but ended up at 14–16, which is too early.
-- Next: repeat the weekdays run at layers 24, 26 and 30 (E27, in the queue).
+- We tested other layers with the supervised pipeline (weekdays, wording 0; E27, E33, E41). Lower energy = better:
+
+| Layer | Energy, curve / line | Does the curve win? |
+|---|---|---|
+| 18 | 1.14 / 1.81 | yes, but it fails our isometry limit (0.53, needed 0.9); no circle found, not rerun with a less strict check |
+| 24 | 1.38 / 1.52 | no (no circle found, not rerun with a less strict check) |
+| 26 | 1.33 / 1.42 | no |
+| 26, circle check less strict | 0.31 / 1.41 | yes |
+| 28 | 0.32 / 1.40 | yes |
+| 30 | 0.37 / 2.08 | yes |
+
+- **Why layer 26 fails:** causalab first checks whether the points form a circle. At layer 26 they form a flat oval, the check says no, and an open line is drawn instead. With a less strict limit (0.75 instead of 0.45), layer 26 is as good as 28. We chose 0.75 after seeing the oval, so it explains the failure but is not a recommended setting.
+- **A reason for a late layer:** Feucht et al. 2026 (same model, weekdays and months) find the answer at the last token from about layer 18, but a circle only at layers 22–25. They don't mention layer 28.
+- **Conclusion:** layer 28 stays as our fixed choice. It is an assumption, not shown to be the best layer. With the default settings, the method is not robust to the layer.
 
 ## 5. How we compare and test
 - For each comparison we report the difference in percent and the standard deviation.
