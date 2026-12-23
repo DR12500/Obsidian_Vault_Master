@@ -32,6 +32,8 @@ We ask all 49 combinations: 7 start days × 1 to 7 days later. That gives 49 inn
 
 ![From 49 points to seven averages and a curve](figures/B_from-questions-to-curve.png)
 
+![The seven groups, one day at a time](figures/B2_one-day-at-a-time.png)
+
 1. **Left:** each point is one question. A point has 4096 numbers, which nobody can draw. So we show only the two directions in which the points differ most by using **PCA**. 
 2. **Middle:** we sort the points by the **correct answer**. The seven blue points are the questions with the answer Thursday. They aren't in one place, because they also differ in start day and number.
 3. **Right:** we take the average of each group. What the seven questions share is the answer, so the average stands for "Thursday". Then we draw a curve through the seven averages.
