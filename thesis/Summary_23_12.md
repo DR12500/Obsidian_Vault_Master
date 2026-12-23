@@ -152,7 +152,7 @@ The trip is the same in both pictures, only the grey ruler is different.
 
 **Question:** in step 2, we sorted the points by the correct answer. For many concepts nobody has such a list of answers. Can we do without it?
 
-**What we did:** we sort by what the **model says**. Everything else in drawing the curve stays the same.
+**What we did:** we sort by the **model's own output** instead of the correct answer: each question goes into the group of the day (or month) that gets the highest probability in the output, without steering. Everything else in drawing the curve stays the same.
 
 | Example: "What day is two days after Friday?", and the model wrongly says Monday | The point goes into the group … |
 |---|---|
