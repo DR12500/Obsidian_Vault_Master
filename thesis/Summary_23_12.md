@@ -43,7 +43,7 @@ We ask all 49 combinations: 7 start days × 1 to 7 days later. That gives 49 inn
 
 ## Step 3 Steering: one trip from Monday to Thursday
 
-Now we replace the state 50 times, in small steps from the Monday point to the Thursday point. There are two ways to get there:
+Now we replace the state 50 times, in small steps from the Monday point to the Thursday point. We call these 50 steps a **trip**. There are two ways to get there:
 - **along the curve,** past the Tuesday and Wednesday points,
 - **along the straight line,** the shortest way through the middle of the circle.
 
@@ -141,7 +141,7 @@ On the wrong curve, the model says Monday → **Saturday → Sunday** → Thursd
 
 ![The same trip, measured with two rulers](figures/5c_two-rulers.png)
 
-The yellow trip is the same in both pictures. Only the grey ruler is different.
+A **trip** is 50 steering steps from one day to another. Each yellow dot is the model's output at one of these steps. The trip is the same in both pictures, only the grey ruler is different.
 - **Left, the ruler has the same wrong order as the curve:** it also goes from Sunday straight to Thursday. The trip runs along the ruler, so the distances are small. Energy 0.32: **looks good, although the trip is wrong.**
 - **Right, the ruler has the right order:** there is no direct way from Sunday to Thursday. The trip cuts through the middle, far away from the ruler. Energy 0.91: **the mistake is noticed.**
 
