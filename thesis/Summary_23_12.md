@@ -24,10 +24,7 @@ We do two different things with this state:
 - **Steering:** we ask one question and **replace** the state while the model is working. The question stays the same. The last layers then turn the *new* state into a word.
 
 **How do we know that the answer is really at the last state?** 
-- steering successfully replaces the answer: the model says "Friday", although the question asks for Wednesday. 
-- We checked this for all 21 pairs of days in step 3: the most likely day at the start and at the end is always the one we put in.
-
-> **In one sentence:** at layer 28, the finished answer is stored in the last token, so we can read it there and also overwrite it.
+- steering at layer 28 successfully replaces the answer: the model says "Friday", although the question asks for Wednesday. 
 
 ## Step 2 · From 49 questions to a curve
 
@@ -35,7 +32,7 @@ We ask all 49 combinations: 7 start days × 1 to 7 days later. That gives 49 inn
 
 ![From 49 points to seven averages and a curve](figures/B_from-questions-to-curve.png)
 
-1. **Left:** each point is one question. A point has 4096 numbers, which nobody can draw. So we show only the two directions in which the points differ most (**PCA**). They hold about 31 % of all differences.
+1. **Left:** each point is one question. A point has 4096 numbers, which nobody can draw. So we show only the two directions in which the points differ most by using **PCA**. 
 2. **Middle:** we sort the points by the **correct answer**. The seven blue points are the questions with the answer Thursday. They aren't in one place, because they also differ in start day and number.
 3. **Right:** we take the average of each group. What the seven questions share is the answer, so the average stands for "Thursday". Then we draw a curve through the seven averages.
 
