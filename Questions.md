@@ -4,4 +4,4 @@
 - How can we generate good probabilities if the answer can have different kind of responses ("It will be March")
 - Maybe the "wording 2" -> relative wording "If today is Monday" might get the relative answer "It will be"
 	- instead -> "Today is monday..."
-	- or -> 
+	- or ->  leave it blank: "If today is monday, in two days is..."
