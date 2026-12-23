@@ -56,18 +56,11 @@ At each step we look at the model's answer. It isn't one word, but a probability
 
 ## Step 4 Scoring
 
-At every step, we measure one number: **how far the model's output is from a normal output** (0 = exactly normal).
-
-- **Output:** 8 probabilities, one for each day and one for all other words together
-- **Normal:** what the model says without steering. We draw a second curve through these normal outputs, the **ruler**
-- **The number:** the distance from the output to the nearest place on the ruler
-- **Example, halfway from Monday to Thursday:** 0.01 along the curve, 0.11 along the straight line
+At every step, we measure the distance from the model's output to a normal output** (0 = exactly normal).
 
 ![The curve inside the model and the ruler](figures/D_two-curves.png)
 
 On the right, each coloured dot is the model's output at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where the model never is when we leave it alone.
-
-> **In one sentence:** the ruler is a curve through the model's normal outputs, and it shows us what "normal" looks like.
 
 ## Step 5 · The energy: how far from normal?
 
@@ -78,23 +71,11 @@ At each step, we measure the distance from the model's answer to the nearest pla
 - **Along the curve:** the distance stays small all the time. Sum: **0.47**.
 - **Along the straight line:** the distance is large in the middle of the trip, exactly where the model didn't know what to say in step 3. Sum: **1.49**.
 
-This is one trip. The energies in part 2 are averages over many trips.
 
-> **In one sentence:** the energy adds up how far the model's answers are from normal answers during the trip.
-
-> [!info]- More detail: the distance, and a stricter energy
->
-> - **The distance** compares two lists of probabilities (Bhattacharyya distance). It is 0 if they are the same, and it grows the less they overlap.
-> - **What the energy can't see:** it only asks "is this *a* normal answer?", not "is it the *right* one now?". If the model says Sunday halfway between Monday and Thursday, the energy is still low, because Sunday is a normal answer.
-> - **The stricter energy** (causalab calls it "geodesic") measures the distance to the place where the trip *should* be at this step. It would notice the Sunday.
-> - We repeat each trip with 16 different questions and take the average.
->
 
 ---
 
 # Part 2 · Our results
-
-**Colours in all charts:** blue = along the curve, orange = along the straight line. The thin black lines show the uncertainty (standard error). The trips share days, so it is only a rough guide.
 
 ## Result 1 · We get the same result as the paper
 
@@ -105,18 +86,7 @@ This is one trip. The energies in part 2 are averages over many trips.
 ![Energy on four tasks, ours and the paper's](figures/2_paper-reproduced.png)
 
 - **Answer:** yes. On all four tasks the curve has a much lower energy, and our bars are very close to the paper's values (white diamonds).
-- **Why it matters:** our setup works. If something fails later, it isn't because we built the method wrong.
 - **Limits:** the energies match closely, but not every score does. For weekdays, the score called pullback R² is 0.72 here and 0.77 in the paper.
-
-> [!question]- Likely question: isn't it obvious that the curve wins, if the ruler is built in the same way?
->
-> Partly, and this is a real weak point. The curve and the ruler use the same questions and the same groups. Two things speak for a real effect:
-> - The curve is drawn through inner states, the ruler through answers. That a movement along one gives a movement along the other isn't built in.
-> - Step 3 doesn't use the ruler at all, and it shows the same difference (14 of 14 against 1 of 14).
->
-> A cleaner test would build the curve and the ruler from different halves of the questions. We haven't done this yet.
-
-*From: E26, E11, E19. Each task has its own scale. Weekdays: the 21 pairs of days.*
 
 ## Result 2 · With another wording, it can fail
 
@@ -132,7 +102,6 @@ This is one trip. The energies in part 2 are averages over many trips.
 
 ![Energy for three wordings](figures/3_wording.png)
 
-- **Answer:** wordings 0 and 1 work. On wording 2, the straight line has the lower energy.
 
 **What goes wrong for weekdays?** Here is the trip Monday → Thursday again, now on wording 2:
 
@@ -141,22 +110,18 @@ This is one trip. The energies in part 2 are averages over many trips.
 - **Along the curve,** the most likely day goes Monday → Tuesday → **Sunday** → Wednesday → **Saturday** → Thursday. The order is wrong. This happens in 15 of 21 pairs.
 - **The last row is dark:** about two thirds of the probability is on words that are no day. The model often doesn't answer with a day directly.
 
-**Where does the wrong order come from?** From the circle check in step 2. The averages still lie in the right order, but the circle is flat:
+**Where does the wrong order come from?** Causalab run's a cirble check. The averages still lie in the right order, but the circle is flat:
 
 ![Weekday averages for wordings 0 and 2](figures/1_circle-inside-the-model.png)
 
-The check says "no circle", so the program draws an open line, and the days get mixed up. We tested this by making the check less strict: then the order is right and no trip passes a wrong day. The energy falls from 0.92 to 0.39. **But the straight line is still a bit lower (0.31).** So the wrong order is only part of the problem. We don't know the rest yet.
+- Since the cirle check fails, instead of a circle, an open line gets drawn.
+- tested this by making the circle check less strict: then the order is right and no trip passes a wrong day. The energy falls from 0.92 to 0.39. (straight line is still a bit lower (0.31) in comparison).
+- wrong order is partly to blame
+- a small change in the question can break the method. 
+- the low energy of the line on wording 2 doesn't mean that the line works well. It still skips the days in between. 
 
-- **Why it matters:** a small change in the question can break the method. Whoever uses the method on a new question can't be sure that it works.
-- **Limits:** the low energy of the line on wording 2 doesn't mean that the line works well. It still skips the days in between. All energies are low there, because the normal answers are all similar (mostly other words).
+Side note: **Months fail partly for another reason.** On wording 2, the model starts with "It" in 70 of 84 questions ("It will be March"). Our method reads only the first word, so it doesn't see the month. If we put "It will be" at the start of the answer, the curve works again (0.39 against 1.39). 
 
-> [!question]- Likely questions: is it the same for months? Did you try to fix it?
->
-> - **Months fail for another reason, at least partly.** On wording 2, the model starts with "It" in 70 of 84 questions ("It will be March"). Our method reads only the first word, so it doesn't see the month. If we put "It will be" at the start of the answer, the curve works again (0.39 against 1.39). But this also repaired the order of the months, so we can't separate the two.
-> - **Weekdays, order given:** if we give the program the right order, the curve wins clearly (0.08 against 0.31). But this setting also changes the spacing and the scale, so it doesn't prove that the order was the reason.
-> - **Our guess for the rest:** the days are unevenly spaced on the flat circle. Trips across the two big gaps have the high energies. We saw this only afterwards and haven't tested it.
-
-*From: E26, E11, E25, E23, E24, E30, E45. This chart uses all 50 trips (29 of them start or end between two days), so the weekday line has 1.40 here and 0.92 in result 1.*
 
 ## Result 3 · The energy can miss a wrong order
 
