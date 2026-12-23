@@ -140,9 +140,7 @@ Every step gives a clear answer, but the trip goes Monday → **Saturday → Sun
 - **Answer:** only if the ruler has the right order. The energy measures whether curve and ruler **fit together**, not whether the order is **right**.
 - **Example:** if you measure a table with a tape that has a printing mistake, and your friend builds a shelf with the same tape, everything fits. Both are still wrong.
 - **Why it matters:** if we want to find the curve *without* correct answers, nobody tells us the right order. Then a low energy alone proves nothing. We also have to look at the trip itself.
-- **Limits:** we tested one wrong order, on weekdays only.
-
-*From: E26, E34 (21 pairs of days). For this test, we used the setting in which the order is given as a list. In the default setting for weekdays, the order comes from the circle itself.*
+- tested one wrong order, on weekdays only.
 
 ## Result 4 · The model's own answers are enough, if it is mostly right
 
