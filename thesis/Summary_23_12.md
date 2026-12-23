@@ -54,21 +54,20 @@ At each step we look at the model's answer. It isn't one word, but a probability
 - **Along the curve:** the answer goes Monday → Tuesday → Wednesday → Thursday, like stairs.
 - **Along the straight line:** Monday fades out and Thursday fades in. 
 
-## Step 4 Two curves: one to steer, one to measure
+## Step 4 Scoring
 
-We want a number for "these answers are normal" or "these answers are strange". For that, we need something to compare with. So there is a **second curve**.
+At every step, we measure one number: **how far the model's output is from a normal output** (0 = exactly normal).
+
+- **Output:** 8 probabilities, one for each day and one for all other words together
+- **Normal:** what the model says without steering. We draw a second curve through these normal outputs, the **ruler**
+- **The number:** the distance from the output to the nearest place on the ruler
+- **Example, halfway from Monday to Thursday:** 0.01 along the curve, 0.11 along the straight line
 
 ![The curve inside the model and the ruler](figures/D_two-curves.png)
 
-| | Left: the curve | Right: the **ruler** (grey) |
-|---|---|---|
-| **One point is** | an inner state | an answer: the probabilities for the seven days and "other words" |
-| **Built from** | the averages of the 49 inner states | the averages of the 49 **normal** answers, without steering |
-| **We use it to** | steer | measure |
+On the right, each coloured dot is the model's output at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where the model never is when we leave it alone.
 
-On the right, each coloured dot is the model's answer at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where the model never is when we leave it alone.
-
-> **In one sentence:** the ruler is a curve through the model's normal answers, and it shows us what "normal" looks like.
+> **In one sentence:** the ruler is a curve through the model's normal outputs, and it shows us what "normal" looks like.
 
 ## Step 5 · The energy: how far from normal?
 
