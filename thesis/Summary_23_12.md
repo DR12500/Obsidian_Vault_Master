@@ -9,7 +9,7 @@
 
 # Part 1 How the method works
 
-## Step 1 · Where is the answer inside the model?
+## Step 1 Where is the answer inside the model?
 
 Q: What day is two days after Monday? 
 
@@ -26,25 +26,22 @@ We do two different things with this state:
 **How do we know that the answer is really at the last state?** 
 - steering at layer 28 successfully replaces the answer: the model says "Friday", although the question asks for Wednesday. 
 
-## Step 2 · From 49 questions to a curve
+## Step 2 From 49 questions to a curve
 
 We ask all 49 combinations: 7 start days × 1 to 7 days later. That gives 49 inner states, so 49 points.
 
 ![From 49 points to seven averages and a curve](figures/B_from-questions-to-curve.png)
 
-![The seven groups, one day at a time](figures/B2_one-day-at-a-time.png)
-
 1. **Left:** each point is one question. A point has 4096 numbers, which nobody can draw. So we show only the two directions in which the points differ most by using **PCA**. 
 2. **Middle:** we sort the points by the **correct answer**. The seven blue points are the questions with the answer Thursday. They aren't in one place, because they also differ in start day and number.
 3. **Right:** we take the average of each group. What the seven questions share is the answer, so the average stands for "Thursday". Then we draw a curve through the seven averages.
 
-**What is surprising here:** nobody told the model or the method that the week is a circle. We only sorted the points into seven groups. The order Monday, Tuesday, … Sunday, Monday comes out by itself.
+-> each day is the average of its seven questions, and the seven averages lie on a circle in the right order.
 
-> **In one sentence:** each day is the average of its seven questions, and the seven averages lie on a circle in the right order.
+![The seven groups, one day at a time](figures/B2_one-day-at-a-time.png)
 
-*Good to know: before it draws, the program checks whether the points spread about equally far in both directions (difference below 45 %). If yes, it draws a closed circle. If not, it draws an open line. This **circle check** becomes important in results 2 and 5.*
 
-## Step 3 · Steering: one trip from Monday to Thursday
+## Step 3 Steering: one trip from Monday to Thursday
 
 Now we replace the state 50 times, in small steps from the Monday point to the Thursday point. There are two ways to get there:
 - **along the curve,** past the Tuesday and Wednesday points,
@@ -54,16 +51,10 @@ At each step we look at the model's answer. It isn't one word, but a probability
 
 ![The model's answers during one trip](figures/C_one-trip.png)
 
-**How to read it:** from left to right are the 50 steps. Each row is one possible answer. Dark means that the model gives it a high probability.
-
 - **Along the curve:** the answer goes Monday → Tuesday → Wednesday → Thursday, like stairs.
-- **Along the straight line:** Monday fades out and Thursday fades in. Tuesday and Wednesday never come. In the middle, the model doesn't know what to say: Monday 23 %, Thursday 18 %, and 37 % for words that are no day at all.
+- **Along the straight line:** Monday fades out and Thursday fades in. 
 
-**This is not one lucky example.** 14 of the 21 pairs of days have at least one day in between. Along the curve, all days in between come up as the most likely day in **14 of 14** pairs, along the straight line in **1 of 14**.
-
-> **In one sentence:** both ways arrive at Thursday, but only the curve passes Tuesday and Wednesday.
-
-## Step 4 · Two curves: one to steer, one to measure
+## Step 4 Two curves: one to steer, one to measure
 
 We want a number for "these answers are normal" or "these answers are strange". For that, we need something to compare with. So there is a **second curve**.
 
