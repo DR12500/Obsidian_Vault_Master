@@ -1,0 +1,274 @@
+% Made from Summary_23_12.md (same text). Pictures: figures/ next to this file.
+% Build: pdflatex Summary_23_12.tex (twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\newcommand{\ra}{ $\rightarrow$ }
+% \pic[width]{file}{caption}
+\newcommand{\pic}[3][\linewidth]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1]{#2}
+    \caption{#3}
+  \end{figure}}
+
+\title{What we did and what we found, in pictures}
+\author{}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{The question behind everything:} a language model knows that Tuesday lies between Monday and Wednesday. Is this order visible as a shape inside the model? And if we move along this shape, does the model's answer move through the days in the right order?
+
+\emph{Model: Llama 3.1 8B, one seed.}
+
+\textbf{What we found, so far:}
+\begin{enumerate}
+  \item The seven days lie on a circle inside the model, and moving along the circle takes the answer from day to day.
+  \item However, if we ask the same question in other words, it can fail.
+  \item The paper's score doesn't always notice a mistake.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{How the method works}
+
+\subsection{Step 1: Where is the answer inside the model?}
+
+\begin{quote}
+  Q: What day is two days after Monday?\\
+  A:
+\end{quote}
+
+\begin{itemize}
+  \item The text goes through 32 layers.
+  \item After each layer, every token has an inner state, a list of 4096 numbers.
+  \item The model predicts the next word from the state of the \textbf{last token}, here the ``:''.
+  \begin{itemize}
+    \item We expect the answer ``Wednesday'' to be stored in this state.
+  \end{itemize}
+\end{itemize}
+
+We do two different things with this state:
+\begin{itemize}
+  \item \textbf{Reading:} we ask many questions and copy the state each time. During this, nothing in the model changes.
+  \item \textbf{Steering:} we ask one question and \textbf{replace} the state while the model is working. The question stays the same. The last layers then turn the \emph{new} state into a word.
+\end{itemize}
+
+\textbf{How do we know that the answer is really at the last state?}
+\begin{itemize}
+  \item Steering at layer 28 successfully replaces the answer: if we put in the Friday point, the model says ``Friday'', although the question asks for Wednesday.
+\end{itemize}
+
+\subsection{Step 2: From 49 questions to a curve}
+
+We ask all 49 combinations: 7 start days $\times$ 1 to 7 days later. That gives 49 inner states, so 49 points.
+
+\pic{B_from-questions-to-curve.png}{From 49 points to seven averages and a curve.}
+
+\begin{enumerate}
+  \item \textbf{Left:} each point is one question. A point has 4096 numbers, which nobody can draw. So we show only the two directions in which the points differ most by using \textbf{PCA}.
+  \item \textbf{Middle:} we sort the points by the \textbf{correct answer}. The seven blue points are the questions with the answer Thursday. They aren't all in one place.
+  \item \textbf{Right:} we take the average of each group. What the seven questions share is the answer, so the average stands for ``Thursday''. Then we draw a curve through the seven averages.
+\end{enumerate}
+
+$\rightarrow$ Each day is the average of its seven questions, and the seven averages lie on a circle in the right order.
+
+\pic{B2_one-day-at-a-time.png}{The seven groups, one day at a time.}
+
+\subsection{Step 3: Steering, one trip from Monday to Thursday}
+
+Now we replace the state 50 times, in small steps from the Monday point to the Thursday point. We call these 50 steps a \textbf{trip}. There are two ways to get there:
+\begin{itemize}
+  \item \textbf{along the curve,} past the Tuesday and Wednesday points,
+  \item \textbf{along the straight line,} the shortest way through the middle of the circle.
+\end{itemize}
+
+At each step we look at the model's answer. It isn't one word, but a probability for every word.
+
+\pic{C_one-trip.png}{The model's answers during one trip.}
+
+\begin{itemize}
+  \item \textbf{Along the curve:} the answer goes Monday\ra Tuesday\ra Wednesday\ra Thursday, like stairs.
+  \item \textbf{Along the straight line:} Monday fades out and Thursday fades in. Tuesday and Wednesday never come. In the middle, the model is unsure: 37\,\% goes to words that are no day.
+\end{itemize}
+
+\subsection{Step 4: Scoring}
+
+\textbf{We steer inside the model at layer 28, and we measure at the output.} For each of the 50 steps, we replace the inner state, the remaining layers turn it into an output, and we measure this output.
+
+At every step, we measure the distance from the model's output to a normal output (0 = exactly normal).
+
+\pic{D_two-curves.png}{The curve inside the model (left) and the ruler (right).}
+
+The grey curve on the right is the \textbf{ruler}. It goes through the averages of the model's normal outputs, so it shows what ``normal'' looks like.
+
+On the right, each coloured dot is the model's output at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where none of the 49 normal outputs is.
+
+\subsection{Step 5: The energy, how far from normal?}
+
+At each step, we measure the distance from the model's answer to the nearest place on the ruler. We add up all 50 distances. The sum is the \textbf{energy}. \textbf{Lower is better.}
+
+\pic{E_energy-of-one-trip.png}{The energy of one trip.}
+
+\begin{itemize}
+  \item \textbf{Along the curve:} the distance stays small all the time. Sum: \textbf{0.47}.
+  \item \textbf{Along the straight line:} the distance is large in the middle of the trip, exactly where the model is unsure in step 3. Sum: \textbf{1.49}.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Our results}
+
+\subsection{Result 1: We get the same result as the paper}
+
+\textbf{Question:} Wurgaft et al.\ (2026) say that steering along the curve gives more normal answers than the straight line. Do we get this, too?
+
+\textbf{What we did:} all five steps above, for weekdays, months, letters and ages.
+
+\pic{2_paper-reproduced.png}{Energy on four tasks, ours and the paper's.}
+
+\begin{itemize}
+  \item \textbf{Answer:} yes. On all four tasks the curve has a much lower energy, and our bars are very close to the paper's values (white diamonds).
+  \item \textbf{Limits:} the energies match closely, but not every score does. For weekdays, the score called pullback $R^2$ is 0.72 here and 0.77 in the paper.
+\end{itemize}
+
+\subsection{Result 2: With another wording, it can fail}
+
+\textbf{Question:} does it still work if we ask the same thing in other words?
+
+\textbf{What we did:} the same five steps, but with three wordings.
+
+\begin{center}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Wording} & \textbf{Example} \\
+    \midrule
+    0 (the paper's) & What day is two days after Monday? \\
+    1 & What day comes two days after Monday? \\
+    2 & If today is Monday, what day will it be in two days? \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\pic{3_wording.png}{Energy for three wordings.}
+
+\textbf{Answer:} wordings 0 and 1 work. On wording 2, the straight line has the lower energy.
+
+\emph{This chart uses all 50 trips (29 of them start or end between two days). Result 1 uses only the 21 trips from one day to another. So the weekday line has 1.40 here and 0.92 there.}
+
+\textbf{What goes wrong for weekdays?} Here is the trip Monday\ra Thursday again, now on wording 2:
+
+\pic{3b_wording2-one-trip.png}{One trip on wording 2.}
+
+\begin{itemize}
+  \item \textbf{Along the curve,} the most likely day goes Monday\ra Tuesday\ra \textbf{Sunday}\ra Wednesday\ra \textbf{Saturday}\ra Thursday. The order is wrong. This happens in 15 of 21 pairs.
+  \item \textbf{The last row is dark:} about two thirds of the probability is on words that are no day. The model often doesn't answer with a day directly.
+\end{itemize}
+
+\textbf{Where does the wrong order come from?} Causalab runs a \textbf{circle check}: do the points spread about equally far in both directions? Only then it draws a closed circle. The averages still lie in the right order, but the circle is flat:
+
+\pic{1_circle-inside-the-model.png}{Weekday averages for wordings 0 and 2.}
+
+\begin{itemize}
+  \item Since the circle check fails, an open curve gets drawn instead of a circle. It sorts the days along one direction only, so the order gets mixed up.
+  \item We tested this by making the circle check less strict: then the order is right and no trip passes a wrong day. The energy falls from 0.92 to 0.39 (the straight line is still a bit lower, 0.31).
+  \item So the right order alone is not enough. What else matters is still open.
+  \item A small change in the question can break the method.
+  \item The low energy of the line on wording 2 doesn't mean that the line works well. It still skips the days in between.
+\end{itemize}
+
+\emph{Side note:} \textbf{Months fail partly for another reason.} On wording 2, the model starts with ``It'' in 70 of 84 questions (``It will be March''). Our method reads only the first word, so it doesn't see the month. If we put ``It will be'' at the start of the answer, the curve works again (0.39 against 1.39). But this also repaired the order of the months, so we can't separate the two.
+
+\subsection{Result 3: The energy can miss a wrong order}
+
+\textbf{Question:} if the curve connects the days in a wrong order, does the energy notice?
+
+\begin{itemize}
+  \item \textbf{Right order:} Mon\ra Tue\ra Wed\ra Thu\ra Fri\ra Sat\ra Sun\ra back to Mon
+  \item \textbf{Our wrong order, on purpose:} Mon\ra Fri\ra Wed\ra Tue\ra Thu\ra Sun\ra Sat\ra back to Mon
+\end{itemize}
+
+\textbf{What we did:} we steered from Monday to Thursday along both curves.
+
+\pic{5b_wrong-order-one-trip.png}{One trip with the correct and with a wrong order.}
+
+On the wrong curve, the model says Monday\ra \textbf{Saturday}\ra \textbf{Sunday}\ra Thursday. We see right away that this is wrong. \textbf{Does the energy see it, too?}
+
+\textbf{The energy needs a ruler, and the ruler is also a curve through seven averages.} So someone has to say in which order the ruler connects the days, too. We tried both orders:
+
+\pic{5c_two-rulers.png}{The same trip, measured with two rulers.}
+
+The trip is the same in both pictures, only the grey ruler is different.
+
+\textbf{Result:} if the curve and the ruler have the same wrong order, the energy is low and the mistake goes unnoticed (left, 0.32). With the right ruler, it is noticed (right, 0.91).
+
+\begin{itemize}
+  \item \textbf{Why it matters:} without correct answers (labels), nobody tells us the right order. Then a low energy alone doesn't prove that the curve is right.
+  \item \textbf{Side note:} we tested one wrong order, on weekdays only.
+\end{itemize}
+
+\subsection{Result 4: The model's own answers are enough, if it is mostly right}
+
+\textbf{Question:} in step 2, we sorted the points by the correct answer. For many concepts nobody has such a list of answers. Can we do without it?
+
+\textbf{What we did:} we sort by the \textbf{model's own output} instead of the correct answer: each question goes into the group of the day (or month) that gets the highest probability in the output, without steering. Everything else in drawing the curve stays the same.
+
+Example: ``What day is two days after Friday?'', and the model wrongly says Monday.
+\begin{center}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+     & \textbf{The point goes into the group \dots} \\
+    \midrule
+    Sorted by the correct answer & Sunday \\
+    Sorted by the model's own answer & Monday \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\pic{6_own-answers.png}{Energy with correct and own answers. w0, w1, w2 = wordings 0, 1, 2. ``92\,\% same'' = for 92\,\% of the questions, both ways of sorting give the same group.}
+
+\begin{itemize}
+  \item \textbf{Answer:} on wordings 0 and 1, the curve from the model's own answers (turquoise) has, on average, a lower energy than its straight line. It is not as good as the curve from the correct answers (blue).
+  \item \textbf{On wording 2 the advantage is gone.} There, both ways of sorting agree for only 67 to 77\,\% of the questions. Points with wrong answers land in the wrong group, so the averages move away from their real place.
+  \item \textbf{Limits:} where it works, the model is right about 90\,\% of the time, so both ways of sorting are nearly the same. The ruler still uses the correct answers.
+\end{itemize}
+
+\subsection{Result 5: The layer matters because of the circle check}
+
+\textbf{Question:} the paper steers at layer 28 and only says that a late layer makes sure that the shape is ``fully computed''. Does it work at other layers?
+
+\textbf{What we did:} the same five steps at layers 24, 26 and 30 (weekdays, wording 0).
+
+\pic{4_layer.png}{Energy at four layers.}
+
+\begin{itemize}
+  \item \textbf{Answer:} layers 28 and 30 work, layers 24 and 26 don't.
+  \item The circle check fails at the earlier layers.
+  \item Making the check less strict results in layer 26 working as well as layer 28 (0.31 against 0.32).
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Open questions}
+
+\begin{itemize}
+  \item Why does the curve still lose on wording 2 when the order is right?
+  \item Do other wrong orders behave like the one we tested?
+  \item Does any of this hold for other models?
+  \item \textbf{When does manifold steering fail, and can we notice it without knowing the correct answers?}
+\end{itemize}
+
+\end{document}

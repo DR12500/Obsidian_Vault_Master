@@ -110,6 +110,8 @@ At each step, we measure the distance from the model's answer to the nearest pla
 
 **Answer:** wordings 0 and 1 work. On wording 2, the straight line has the lower energy.
 
+*This chart uses all 50 trips (29 of them start or end between two days). Result 1 uses only the 21 trips from one day to another. So the weekday line has 1.40 here and 0.92 there.*
+
 **What goes wrong for weekdays?** Here is the trip Monday → Thursday again, now on wording 2:
 
 ![One trip on wording 2](figures/3b_wording2-one-trip.png)
