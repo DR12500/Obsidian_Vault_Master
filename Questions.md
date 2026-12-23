@@ -1,3 +1,7 @@
 - 
 	- normalize the token prob across the option, limit vocab to the options we have
 	- or let model generate until a weekday/month is represented in the output
+- How can we generate good probabilities if the answer can have different kind of responses ("It will be March")
+- Maybe the "wording 2" -> relative wording "If today is Monday" might get the relative answer "It will be"
+	- instead -> "Today is monday..."
+	- or -> 
