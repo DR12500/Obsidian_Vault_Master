@@ -3,7 +3,7 @@
 **The question behind everything:** a language model knows that Tuesday lies between Monday and Wednesday. Is this order visible as a shape inside the model? And if we move along this shape, does the model's answer move through the days in the right order?
 
 **What we found, so far:**
-1. the seven days lie on a circle inside the model, and moving along the circle takes the answer from day to day.
+1. The seven days lie on a circle inside the model, and moving along the circle takes the answer from day to day.
 2. However, if we ask the same question in other words, it can fail.
 3. The paper's score doesn't always notice a mistake.
 
@@ -114,11 +114,11 @@ At each step, we measure the distance from the model's answer to the nearest pla
 - **Along the curve,** the most likely day goes Monday → Tuesday → **Sunday** → Wednesday → **Saturday** → Thursday. The order is wrong. This happens in 15 of 21 pairs.
 - **The last row is dark:** about two thirds of the probability is on words that are no day. The model often doesn't answer with a day directly.
 
-**Where does the wrong order come from?** Causalab run's a cirble check. The averages still lie in the right order, but the circle is flat:
+**Where does the wrong order come from?** Causalab runs a circle check. The averages still lie in the right order, but the circle is flat:
 
 ![Weekday averages for wordings 0 and 2](figures/1_circle-inside-the-model.png)
 
-- Since the cirle check fails, instead of a circle, an open line gets drawn.
+- Since the circle check fails, instead of a circle, an open line gets drawn.
 - tested this by making the circle check less strict: then the order is right and no trip passes a wrong day. The energy falls from 0.92 to 0.39. (straight line is still a bit lower (0.31) in comparison).
 - wrong order is partly to blame
 - a small change in the question can break the method. 
