@@ -5,3 +5,4 @@
 - Maybe the "wording 2" -> relative wording "If today is Monday" might get the relative answer "It will be"
 	- instead -> "Today is monday..."
 	- or ->  leave it blank: "If today is monday, in two days is..."
+- run a clustering algorithm
