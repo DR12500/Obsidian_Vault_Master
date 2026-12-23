@@ -56,7 +56,9 @@ At each step we look at the model's answer. It isn't one word, but a probability
 
 ## Step 4 Scoring
 
-At every step, we measure the distance from the model's output to a normal output** (0 = exactly normal).
+**We steer inside the model at layer 28, and we measure at the output.** For each of the 50 steps, we replace the inner state, the remaining layers turn it into an output, and we measure this output.
+
+At every step, we measure the distance from the model's output to a normal output (0 = exactly normal).
 
 ![The curve inside the model and the ruler](figures/D_two-curves.png)
 
@@ -140,7 +142,7 @@ On the wrong curve, the model says Monday → **Saturday → Sunday** → Thursd
 
 ![The same trip, measured with two rulers](figures/5c_two-rulers.png)
 
-A **trip** is 50 steering steps from one day to another. Each yellow dot is the model's output at one of these steps. The trip is the same in both pictures, only the grey ruler is different.
+A **trip** is 50 steering steps from one day to another. Each yellow dot is the model's output at one of these steps, not the point inside the model. The trip is the same in both pictures, only the grey ruler is different.
 - **Left, the ruler has the same wrong order as the curve:** it also goes from Sunday straight to Thursday. The trip runs along the ruler, so the distances are small. Energy 0.32: **looks good, although the trip is wrong.**
 - **Right, the ruler has the right order:** there is no direct way from Sunday to Thursday. The trip cuts through the middle, far away from the ruler. Energy 0.91: **the mistake is noticed.**
 
