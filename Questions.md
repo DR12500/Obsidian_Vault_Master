@@ -1,1 +1,3 @@
-- when
+- 
+	- normalize the token prob across the option, limit vocab to the options we have
+	- or let model generate until a weekday/month is represented in the output
