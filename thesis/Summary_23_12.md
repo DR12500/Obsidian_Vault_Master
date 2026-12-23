@@ -183,55 +183,9 @@ The trip is the same in both pictures, only the grey ruler is different.
 - making the check less strict results in layer 26 working as well as layer 28 (0.31 against 0.32).
 
 
-# Part 3 · The rest
+# Open questions
 
-> [!info]- Smaller result A: a curve without any sorting ("free curve")
->
-> **Question:** can we leave out the sorting completely and draw the curve through the middle of all points? "Free curve" is our own name: free of groups. The names of the months are put on it afterwards, where the model itself says them.
->
-> ![Energy and right start and target for the free curve](figures/7_free-curve.png)
->
-> - **Left:** with less smoothing, the free curve has a lower energy than the straight line.
-> - **Right:** but only 68 % of its trips start and end at the right month. Without groups, two names can end up on the same place, for example March and April.
-> - **What we learn:** a low energy isn't enough here either (as in result 3).
-> - **Limits:** one case (months, wording 1), chosen because it looked best before. *From: E38, E40, E25.*
->
-
-> [!info]- Smaller result B: would we also find a circle by chance?
->
-> **Question:** if you search long enough, you can see a circle in any cloud of points. Is ours real?
->
-> **What we did:** no sorting, no correct answers. A circle must (1) fit better than in 160 **untrained** models, which know nothing about days, and (2) have a real hole in the middle.
->
-> ![Loop test for eight cases](figures/8_loop-test.png)
->
-> - **How to read it:** grey = how well a circle fits in untrained models. Dot = our model. A dot to the right of the grey bar passes part 1. Filled = it passes both parts.
-> - **Answer:** three of eight cases pass both parts: weekdays with wording 1, and months with wordings 0 and 1.
-> - **Limits:** not passing doesn't mean that there is no circle. Weekdays with wording 0 fit well, but the hole isn't clear enough. *From: E21.*
->
-
-## What we don't know yet
-- Why the curve still loses on wording 2 when the order is right.
-- Whether other wrong orders behave like the one we tested.
-- Whether any of this holds for other models.
-- How to notice **without correct answers** that a curve is wrong. This connects results 2, 3 and 4.
-
-## Words
-
-| Word | Meaning |
-|---|---|
-| **Token** | a piece of text, often one word |
-| **Inner state** | the 4096 numbers the model has for one token after one layer |
-| **Layer 28** | one of the 32 processing steps, near the end |
-| **PCA** | finds the directions in which points differ most, so that we can draw them |
-| **Average of a day** | the mean of all inner states with this answer |
-| **Curve** | goes through the averages; we steer along it |
-| **Straight line** | the direct way from one average to another; our comparison |
-| **Steering** | replacing the inner state of the last token while the model is working |
-| **Trip** | 50 steering steps from one day to another |
-| **Ruler** | a curve through the model's normal answers; we measure with it |
-| **Energy** | all distances to the ruler during a trip, added up; lower is better |
-| **Circle check** | decides whether the program draws a closed circle or an open line |
-| **Supervised** | uses the correct answers |
-
-*Original, scripts and numbers: `Master_thesis/experiments/` (`FINDINGS_IN_PICTURES.md`, `figures/`).*
+- Why does the curve still lose on wording 2 when the order is right?
+- Do other wrong orders behave like the one we tested?
+- Does any of this hold for other models?
+- **When does manifold steering fail, and can we notice it without knowing the correct answers?**
