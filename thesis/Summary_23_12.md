@@ -16,15 +16,16 @@ Q: What day is two days after Monday?
 A:
 - text goes through 32 layers
 - After each layer, every token has an inner state, a list of 4096 numbers
-- the model predicts the next word from the state of the **last token**, here the `:`. So late in the model, we expect the answer "Wednesday" to be in this one state.
-
-![Reading and overwriting the last inner state](figures/A_read-and-overwrite.png)
+- the model predicts the next word from the state of the **last token**, here the `:`
+	- we expect the answer (the next token) to be "Wednesday" 
 
 We do two different things with this state:
-- **Reading:** we ask many questions and copy the state each time. Nothing in the model changes.
+- **Reading:** we ask many questions and copy the state each time. During this, nothing in the model changes.
 - **Steering:** we ask one question and **replace** the state while the model is working. The question stays the same. The last layers then turn the *new* state into a word.
 
-**How do we know that it is really there?** Because replacing it works: with the Friday point, the model says "Friday", although the question asks for Wednesday. We checked this for all 21 pairs of days in step 3: the most likely day at the start and at the end is always the one we put in.
+**How do we know that the answer is really at the last state?** 
+- steering successfully replaces the answer: the model says "Friday", although the question asks for Wednesday. 
+- We checked this for all 21 pairs of days in step 3: the most likely day at the start and at the end is always the one we put in.
 
 > **In one sentence:** at layer 28, the finished answer is stored in the last token, so we can read it there and also overwrite it.
 
