@@ -2,6 +2,8 @@
 
 **The question behind everything:** a language model knows that Tuesday lies between Monday and Wednesday. Is this order visible as a shape inside the model? And if we move along this shape, does the model's answer move through the days in the right order?
 
+*Model: Llama 3.1 8B, one seed.*
+
 **What we found, so far:**
 1. The seven days lie on a circle inside the model, and moving along the circle takes the answer from day to day.
 2. However, if we ask the same question in other words, it can fail.
@@ -17,14 +19,14 @@ A:
 - text goes through 32 layers
 - After each layer, every token has an inner state, a list of 4096 numbers
 - the model predicts the next word from the state of the **last token**, here the `:`
-	- we expect the answer (the next token) to be "Wednesday" 
+	- we expect the answer "Wednesday" to be stored in this state
 
 We do two different things with this state:
 - **Reading:** we ask many questions and copy the state each time. During this, nothing in the model changes.
 - **Steering:** we ask one question and **replace** the state while the model is working. The question stays the same. The last layers then turn the *new* state into a word.
 
 **How do we know that the answer is really at the last state?** 
-- steering at layer 28 successfully replaces the answer: the model says "Friday", although the question asks for Wednesday. 
+- steering at layer 28 successfully replaces the answer: if we put in the Friday point, the model says "Friday", although the question asks for Wednesday. 
 
 ## Step 2 From 49 questions to a curve
 
@@ -33,7 +35,7 @@ We ask all 49 combinations: 7 start days × 1 to 7 days later. That gives 49 inn
 ![From 49 points to seven averages and a curve](figures/B_from-questions-to-curve.png)
 
 1. **Left:** each point is one question. A point has 4096 numbers, which nobody can draw. So we show only the two directions in which the points differ most by using **PCA**. 
-2. **Middle:** we sort the points by the **correct answer**. The seven blue points are the questions with the answer Thursday. They aren't in one place, because they also differ in start day and number.
+2. **Middle:** we sort the points by the **correct answer**. The seven blue points are the questions with the answer Thursday. They aren't all in one place.
 3. **Right:** we take the average of each group. What the seven questions share is the answer, so the average stands for "Thursday". Then we draw a curve through the seven averages.
 
 -> each day is the average of its seven questions, and the seven averages lie on a circle in the right order.
@@ -52,7 +54,7 @@ At each step we look at the model's answer. It isn't one word, but a probability
 ![The model's answers during one trip](figures/C_one-trip.png)
 
 - **Along the curve:** the answer goes Monday → Tuesday → Wednesday → Thursday, like stairs.
-- **Along the straight line:** Monday fades out and Thursday fades in. 
+- **Along the straight line:** Monday fades out and Thursday fades in. Tuesday and Wednesday never come. In the middle, the model is unsure: 37 % goes to words that are no day.
 
 ## Step 4 Scoring
 
@@ -64,7 +66,7 @@ At every step, we measure the distance from the model's output to a normal outpu
 
 The grey curve on the right is the **ruler**. It goes through the averages of the model's normal outputs, so it shows what "normal" looks like.
 
-On the right, each coloured dot is the model's output at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where the model never is when we leave it alone.
+On the right, each coloured dot is the model's output at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where none of the 49 normal outputs is.
 
 ## Step 5 · The energy: how far from normal?
 
@@ -73,7 +75,7 @@ At each step, we measure the distance from the model's answer to the nearest pla
 ![The energy of one trip](figures/E_energy-of-one-trip.png)
 
 - **Along the curve:** the distance stays small all the time. Sum: **0.47**.
-- **Along the straight line:** the distance is large in the middle of the trip, exactly where the model didn't know what to say in step 3. Sum: **1.49**.
+- **Along the straight line:** the distance is large in the middle of the trip, exactly where the model is unsure in step 3. Sum: **1.49**.
 
 
 
@@ -106,6 +108,7 @@ At each step, we measure the distance from the model's answer to the nearest pla
 
 ![Energy for three wordings](figures/3_wording.png)
 
+**Answer:** wordings 0 and 1 work. On wording 2, the straight line has the lower energy.
 
 **What goes wrong for weekdays?** Here is the trip Monday → Thursday again, now on wording 2:
 
@@ -114,17 +117,17 @@ At each step, we measure the distance from the model's answer to the nearest pla
 - **Along the curve,** the most likely day goes Monday → Tuesday → **Sunday** → Wednesday → **Saturday** → Thursday. The order is wrong. This happens in 15 of 21 pairs.
 - **The last row is dark:** about two thirds of the probability is on words that are no day. The model often doesn't answer with a day directly.
 
-**Where does the wrong order come from?** Causalab runs a circle check. The averages still lie in the right order, but the circle is flat:
+**Where does the wrong order come from?** Causalab runs a **circle check**: do the points spread about equally far in both directions? Only then it draws a closed circle. The averages still lie in the right order, but the circle is flat:
 
 ![Weekday averages for wordings 0 and 2](figures/1_circle-inside-the-model.png)
 
-- Since the circle check fails, instead of a circle, an open line gets drawn.
+- Since the circle check fails, an open curve gets drawn instead of a circle. It sorts the days along one direction only, so the order gets mixed up.
 - tested this by making the circle check less strict: then the order is right and no trip passes a wrong day. The energy falls from 0.92 to 0.39. (straight line is still a bit lower (0.31) in comparison).
-- wrong order is partly to blame
+- so the right order alone is not enough. What else matters is still open
 - a small change in the question can break the method. 
 - the low energy of the line on wording 2 doesn't mean that the line works well. It still skips the days in between. 
 
-Side note: **Months fail partly for another reason.** On wording 2, the model starts with "It" in 70 of 84 questions ("It will be March"). Our method reads only the first word, so it doesn't see the month. If we put "It will be" at the start of the answer, the curve works again (0.39 against 1.39). 
+Side note: **Months fail partly for another reason.** On wording 2, the model starts with "It" in 70 of 84 questions ("It will be March"). Our method reads only the first word, so it doesn't see the month. If we put "It will be" at the start of the answer, the curve works again (0.39 against 1.39). But this also repaired the order of the months, so we can't separate the two.
 
 
 ## Result 3 · The energy can miss a wrong order
@@ -168,7 +171,8 @@ The trip is the same in both pictures, only the grey ruler is different.
 *w0, w1, w2 = wordings 0, 1, 2. "92 % same" = for 92 % of the questions, both ways of sorting give the same group.*
 
 - **Answer:** on wordings 0 and 1, the curve from the model's own answers (turquoise) has, on average, a lower energy than its straight line. It is not as good as the curve from the correct answers (blue).
-- **On wording 2 the advantage is gone.** Only 67 to 77 % of the groups agree there. Points with wrong answers land in the wrong group, so the averages move away from their real place.
+- **On wording 2 the advantage is gone.** There, both ways of sorting agree for only 67 to 77 % of the questions. Points with wrong answers land in the wrong group, so the averages move away from their real place.
+- **Limits:** where it works, the model is right about 90 % of the time, so both ways of sorting are nearly the same. The ruler still uses the correct answers.
 
 ## Result 5 · The layer matters because of the circle check
 
