@@ -6,3 +6,4 @@
 	- instead -> "Today is monday..."
 	- or ->  leave it blank: "If today is monday, in two days is..."
 - run a clustering algorithm
+	- unsupervised centroid
