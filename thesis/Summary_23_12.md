@@ -142,20 +142,11 @@ On the wrong curve, the model says Monday → **Saturday → Sunday** → Thursd
 
 ![The same trip, measured with two rulers](figures/5c_two-rulers.png)
 
-A **trip** is 50 steering steps from one day to another. Each yellow dot is the model's output at one of these steps, not the point inside the model. The trip is the same in both pictures, only the grey ruler is different.
-- **Left, the ruler has the same wrong order as the curve:** it also goes from Sunday straight to Thursday. The trip runs along the ruler, so the distances are small. Energy 0.32: **looks good, although the trip is wrong.**
-- **Right, the ruler has the right order:** there is no direct way from Sunday to Thursday. The trip cuts through the middle, far away from the ruler. Energy 0.91: **the mistake is noticed.**
+The trip is the same in both pictures, only the grey ruler is different.
 
-**The same for all 21 pairs of days** (average energy, lower is better):
 
-| We steer along … | Ruler with the wrong order | Ruler with the right order |
-|---|---|---|
-| the curve with the **wrong** order | **0.39** (looks good) | **0.97** (looks bad) |
-| the curve with the **right** order | 1.09 (looks bad) | 0.35 (looks good) |
-
-- **Answer:** the energy only notices a wrong order if the ruler has the right order. If both have the same mistake, they fit together and the energy is low.
-- **Why it matters:** without correct answers, nobody tells us the right order. Then a low energy alone doesn't prove that the curve is right. We also have to look at what the model says on the way.
-- tested one wrong order, on weekdays only.
+- **Why it matters:** without correct answers (labels), nobody tells us the right order. Then a low energy alone doesn't prove that the curve is right. 
+- **Side note:** tested one wrong order, on weekdays only.
 
 ## Result 4 · The model's own answers are enough, if it is mostly right
 
