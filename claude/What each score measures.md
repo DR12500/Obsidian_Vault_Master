@@ -64,4 +64,4 @@ In the table above, the ruler had the **same wrong order** as the curve. So the 
 
 **Careful:** one wrong order, one concept, one layer. The day pairs share days, so p-values are only a rough guide. Isometry and pullback are not tested with the correct ruler. Sources: E26, E29, E34, `causalab/methods/scores/`.
 
-Related: [[Thesis findings]] · [[Plan tables - scoring and data]] · [[Results explained simply (Dec 2026)]] · [[Fact sheet - meeting 2026-12-16]]
+Related: [[Thesis findings]] · [[Plan tables - scoring and data]] · [[Summary_23_12]]

@@ -1,6 +1,6 @@
 # Wording robustness of supervised manifold steering
 
-*Written by Claude, 2026-12-03, updated 2026-12-04, corrected 2026-12-15. Source thread: D012 (+ sub-threads D012_1_1, D012_1_2). Experiments: E22, E23, E24, E25 in `~/Master_thesis/experiments/`.*
+*Written by Claude, 2026-12-03, updated 2026-12-04, corrected 2026-12-15, reasons updated 2026-12-23 (old version in `unimportant or old/`). Source thread: D012 (+ sub-threads D012_1_1, D012_1_2). Experiments: E22, E23, E24, E25 in `~/Master_thesis/experiments/`.*
 
 ## Finding (D012, option c)
 The supervised manifold-steering result of Wurgaft et al. (arXiv 2605.05115) **depends on the prompt wording**. It holds for the paper's template ("Q: What day is {n} days after {X}?\nA:"), but on a natural rephrasing (wording 2: "Q: If today is {X}, what day will it be in {n} days?\nA:") it **reverses**: steering along the labelled curve is less natural than a straight line (E23, Llama-3.1-8B, layer 28).
@@ -12,9 +12,13 @@ The supervised manifold-steering result of Wurgaft et al. (arXiv 2605.05115) **d
 | E_BC straight line | 1.40 → 0.32 | 1.08 → 0.34 |
 | Isometry r, curve | 0.99 → 0.53 | 0.89 → 0.07 |
 
-## Two reasons
-1. **First-token assumption (months):** the pipeline reads only the model's first output token. On wording 2 Llama answers "It will be …" (" It" first in 70/84 prompts), so the behaviour manifold is built on non-answers.
-2. **Weak circle (weekdays):** the labelled answer circle exists (E22: 10 % of the variance vs. ~20 % for w0) but is too weak to steer along.
+## Why? What we know (updated 2026-12-23)
+1. **Months: the first word and the order go wrong together.** On wording 2, 70 of 84 answers start with "It" ("It will be …"), and the pipeline reads only the first word. With "It will be" in the prompt the curve wins again (E24), but this also repaired the order of the months (E29). So we can't separate the two.
+2. **Weekdays: not because of "It".** 42 of 49 answers already start with a day, but only 29 are right (E23). With "It will be" in the prompt, 88 % are right and the curve still doesn't win (1.40 against 1.15, E31).
+3. **Weekdays: the wrong order is not the whole reason.** The days lie in the right order, but the circle check fails, so an open curve with a mixed-up order is drawn. With a less strict check the order is right, and the curve still doesn't beat the line (0.39 against 0.31, E45).
+4. **With the order given, the curve wins** (weekdays 0.08 against 0.31, months 0.30 against 0.33, E30). Scale and spacing changed there, too.
+
+*What else matters is open. Sprint 3 looks at it: only the names (E47), other wordings (E48), reading the answer where it comes (E50).*
 
 ## Lessons
 - Before trusting a manifold result (supervised or label-free), check that the model's first output token is the answer.
@@ -27,5 +31,5 @@ The supervised manifold-steering result of Wurgaft et al. (arXiv 2605.05115) **d
 
 ## Conclusion (2026-12-04)
 - The supervised pipeline is **robust to wording as long as most of the first-token probability falls on the possible answers** (*sharpened 2026-12-15*): wording 0 and 1 work; wording 2 reverses, and for months adding " It will be" to the prompt fixes it. This is a pattern over a few runs, not a proven cause.
-- For weekdays wording 2 the top word is a day in 42/49 prompts, but only 0.37 of the probability falls on day names (E29). So the first word may matter here too, next to the wrong order. Tests: E30 (correct order) and E31 (weekdays w2 with the prefix), both queued.
+- For weekdays on wording 2, only 0.37 of the probability falls on day names (E29). Repairing this alone was not enough (E31), see above.
 - Thesis use: one sentence on this limit of the method (it reads one output token), and a reminder to check the first token before comparing label-free methods against the baseline.

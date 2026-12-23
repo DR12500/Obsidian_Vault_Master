@@ -5,14 +5,14 @@
 **Question:** which methods could replace each step without the correct answers, and what does each one need to know?
 
 ## Try first
-1. **Layer: the pairwise scan** (already in causalab, runs as E32). It copies the state of one prompt into another and checks whether the answer moves along. It compares with the model's *own* answer, so it needs no correct answers.
+1. **Layer: the pairwise scan** (already in causalab, done as E32). It copies the state of one prompt into another and checks whether the answer moves along. It compares with the model's *own* answer, so it needs no correct answers.
 2. **Hidden circle: subtract the input words** (Engels et al. 2025, App. K). It removes what the start day and the number explain and looks at the rest. Meant for wording 2.
 
 ## The table
 
 | Step | Method | What it needs to know | Tested by us | Verdict |
 |---|---|---|---|---|
-| **1 Layer** | Pairwise scan, earliest good layer | prompt pairs, possible answer words | E32, queued | **try first** |
+| **1 Layer** | Pairwise scan, earliest good layer | prompt pairs, possible answer words | E32: the answer sits at the last token from about layer 21 or 22 on | done; layer 28 stays fixed |
 | | Does the shape match the model's answers? (B14) | the model's answers | no | later; favours late layers |
 | | General layer scores (FEPoID, SGI, DiME) | prompts | no | no; made for other tasks |
 | **2 Grouping** | k-means on an early layer | prompts | E10: wordings found perfectly | **keep** |

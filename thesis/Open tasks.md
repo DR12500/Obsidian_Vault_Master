@@ -12,7 +12,7 @@
 - program, that turns bullet points in the draft to a full text in the submission expose
 
 ### from LDA (merged 2026-12-03, D016; original in `unimportant or old/`)
-- look into LDA (Andrew Ng)
+- [x] look into LDA (Andrew Ng) → checked 2026-12-09 (D016): made for word counts, doesn't fit our data
 
 
 ## Writing tasks after reading (from [[Structure]])
@@ -29,3 +29,9 @@
 
 ## From [[Mechanistic Interpretability and Geometry]]
 - [ ] Investigate whether, and how well, data-driven and architecture-driven geometry can be told apart (the TODO in the OPUS section; it stays there too)
+
+## Ask the supervisors (still unanswered since 2026-12-16; from the old fact sheet)
+- [ ] When are two results "equal": within 20 % of the gap between supervised and line, or within one standard error?
+- [ ] Is it convincing to have one score with the correct answers plus one without?
+- [ ] Is letters enough as the untouched final test?
+- [ ] What counts as unsupervised: may a method know the words in the question (start day and number), but not the answer? May clustering be told the number of groups (7 or 12)?

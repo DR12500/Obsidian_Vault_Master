@@ -47,6 +47,22 @@ Mainly built to be run by a coding agent.
 - Key operation on a causal graph: **intervention**
     - change the value of a variable
     - might have downstream effects on the model's computation
+```text
+start day ──┐
+            ├──► result ──► model's answer
+number   ───┘
+(start day + number ──► the prompt text)
+```
+
+| Where in our work | Intervention? |
+|---|---|
+| **Steering** (energy E_BC) | **Yes:** the activation is moved along the curve or the line |
+| **Pullback** | **Yes:** we search for activations that produce the answers we want |
+| Fitting the curve, isometry | No, we only measure |
+| Isomap vs. diffusion maps, loop test | No, we only measure |
+
+*(graph and table moved here from your note `summary`, 2026-12-23)*
+
 - (Claude) An executed copy with all outputs: `~/demo_runs/causal_model_demo_executed.ipynb` (Slurm CPU job, 2026-12-10).
 
 ### weekdays_geometry
