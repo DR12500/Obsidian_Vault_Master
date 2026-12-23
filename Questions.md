@@ -6,4 +6,6 @@
 	- instead -> "Today is monday..."
 	- or ->  leave it blank: "If today is monday, in two days is..."
 - run a clustering algorithm
-	- unsupervised centroid
+	- unsupervised centroid: pca -> k-means, check if this results in centroids similar to the supervised
+		- OR: first k-means, then pca
+- 
