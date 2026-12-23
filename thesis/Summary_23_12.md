@@ -125,21 +125,35 @@ Side note: **Months fail partly for another reason.** On wording 2, the model st
 
 ## Result 3 · The energy can miss a wrong order
 
-**Question:** if the days are in a wrong order on the curve, does the energy notice?
+**Question:** if the curve connects the days in a wrong order, does the energy notice?
 
-**What we did:** we put the days on the curve in a wrong order on purpose. Everything else stays the same. This is what the trip Monday → Thursday looks like:
+**What does "order" mean?** A curve connects the seven averages like a connect-the-dots puzzle. Someone has to say which dot comes next:
+- **Right order:** Mon → Tue → Wed → Thu → Fri → Sat → Sun → back to Mon
+- **Our wrong order, on purpose:** Mon → Fri → Wed → Tue → Thu → Sun → Sat → back to Mon
+
+**What we did:** we steered from Monday to Thursday along both curves.
 
 ![One trip with the correct and with a wrong order](figures/5b_wrong-order-one-trip.png)
 
-Every step gives a clear answer, but the trip goes Monday → **Saturday → Sunday** → Thursday. We can see that this is wrong. Does the energy see it, too?
+On the wrong curve, the model says Monday → **Saturday → Sunday** → Thursday. We see right away that this is wrong. **Does the energy see it, too?**
 
-![Energy with a wrong and a correct ruler](figures/5_wrong-order.png)
+**The energy needs a ruler, and the ruler is also a curve through seven averages** (step 4). So someone has to say in which order the ruler connects the days, too. We tried both orders:
 
-- **Left:** in this run, the ruler gets its order from the same list as the curve. So it has **the same wrong order**. The wrong curve looks good (0.39), and the correct curve looks bad (1.09).
-- **Right:** now we use a ruler with the correct order. The wrong curve gets 0.97 and is no better than the straight line. The correct curve gets 0.35.
-- **Answer:** only if the ruler has the right order. The energy measures whether curve and ruler **fit together**, not whether the order is **right**.
-- **Example:** if you measure a table with a tape that has a printing mistake, and your friend builds a shelf with the same tape, everything fits. Both are still wrong.
-- **Why it matters:** if we want to find the curve *without* correct answers, nobody tells us the right order. Then a low energy alone proves nothing. We also have to look at the trip itself.
+![The same trip, measured with two rulers](figures/5c_two-rulers.png)
+
+The yellow trip is the same in both pictures. Only the grey ruler is different.
+- **Left, the ruler has the same wrong order as the curve:** it also goes from Sunday straight to Thursday. The trip runs along the ruler, so the distances are small. Energy 0.32: **looks good, although the trip is wrong.**
+- **Right, the ruler has the right order:** there is no direct way from Sunday to Thursday. The trip cuts through the middle, far away from the ruler. Energy 0.91: **the mistake is noticed.**
+
+**The same for all 21 pairs of days** (average energy, lower is better):
+
+| We steer along … | Ruler with the wrong order | Ruler with the right order |
+|---|---|---|
+| the curve with the **wrong** order | **0.39** (looks good) | **0.97** (looks bad) |
+| the curve with the **right** order | 1.09 (looks bad) | 0.35 (looks good) |
+
+- **Answer:** the energy only notices a wrong order if the ruler has the right order. If both have the same mistake, they fit together and the energy is low.
+- **Why it matters:** without correct answers, nobody tells us the right order. Then a low energy alone doesn't prove that the curve is right. We also have to look at what the model says on the way.
 - tested one wrong order, on weekdays only.
 
 ## Result 4 · The model's own answers are enough, if it is mostly right
