@@ -62,6 +62,8 @@ At every step, we measure the distance from the model's output to a normal outpu
 
 ![The curve inside the model and the ruler](figures/D_two-curves.png)
 
+The grey curve on the right is the **ruler**. It goes through the averages of the model's normal outputs, so it shows what "normal" looks like.
+
 On the right, each coloured dot is the model's output at one of the 50 steps. The blue dots stay close to the ruler. The orange dots cut through the middle, where the model never is when we leave it alone.
 
 ## Step 5 · The energy: how far from normal?
@@ -143,6 +145,8 @@ On the wrong curve, the model says Monday → **Saturday → Sunday** → Thursd
 ![The same trip, measured with two rulers](figures/5c_two-rulers.png)
 
 The trip is the same in both pictures, only the grey ruler is different.
+
+**Result:** if the curve and the ruler have the same wrong order, the energy is low and the mistake goes unnoticed (left, 0.32). With the right ruler, it is noticed (right, 0.91).
 
 
 - **Why it matters:** without correct answers (labels), nobody tells us the right order. Then a low energy alone doesn't prove that the curve is right. 
