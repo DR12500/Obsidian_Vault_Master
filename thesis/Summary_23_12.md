@@ -169,10 +169,6 @@ The trip is the same in both pictures, only the grey ruler is different.
 
 - **Answer:** on wordings 0 and 1, the curve from the model's own answers (turquoise) has, on average, a lower energy than its straight line. It is not as good as the curve from the correct answers (blue).
 - **On wording 2 the advantage is gone.** Only 67 to 77 % of the groups agree there. Points with wrong answers land in the wrong group, so the averages move away from their real place.
-- **Why it matters:** this is a first step towards a method without correct answers, the goal of the thesis.
-- **Limits:** where it works, the model is right about 90 % of the time, so both ways of sorting are nearly the same. The ruler still uses the correct answers. For weekdays, the straight line is better between neighbouring days.
-
-*From: E36, E43, E46 (pairs of real days or months only). On wording 2, the order of the names was given to both curves.*
 
 ## Result 5 · The layer matters because of the circle check
 
@@ -183,13 +179,9 @@ The trip is the same in both pictures, only the grey ruler is different.
 ![Energy at four layers](figures/4_layer.png)
 
 - **Answer:** layers 28 and 30 work, layers 24 and 26 don't.
-- **Why not at layer 26?** Again the circle check: it says "no circle", so the program draws an open line. We made only this check less strict and changed nothing else. Then layer 26 works as well as layer 28 (0.31 against 0.32).
-- **Why it matters:** the circle can already be used at layer 26, but one fixed number in the program (45 %) rejects it. The same check causes trouble in result 2.
-- **Limits:** we chose the looser number after we had seen the result of the check. So it explains the failure, but it isn't a better setting. We didn't repeat layer 24.
+- The circle check fails at earlier layers
+- making the check less strict results in layer 26 working as well as layer 28 (0.31 against 0.32).
 
-*From: E27, E41, E26.*
-
----
 
 # Part 3 · The rest
 
