@@ -1,29 +1,22 @@
 # What we did and what we found, in pictures
 
-*Last update: 2026-12-22. Model: Llama 3.1 8B, one seed. All pictures use our own saved results, except the sketch in step 1.*
-
 **The question behind everything:** a language model knows that Tuesday lies between Monday and Wednesday. Is this order visible as a shape inside the model? And if we move along this shape, does the model's answer move through the days in the right order?
 
-**What we found, in three sentences:**
-1. Yes: the seven days lie on a circle inside the model, and moving along the circle takes the answer from day to day.
-2. But this breaks easily: if we ask the same question in other words, it can fail.
-3. And the paper's score doesn't always notice a mistake.
+**What we found, so far:**
+1. the seven days lie on a circle inside the model, and moving along the circle takes the answer from day to day.
+2. However, if we ask the same question in other words, it can fail.
+3. The paper's score doesn't always notice a mistake.
 
-| | |
-|---|---|
-| **Part 1** | How the method works, in five steps, with one example: Monday → Thursday |
-| **Part 2** | Our five main results |
-| **Part 3** | Two smaller results, open questions, list of words |
-
----
-
-# Part 1 · How the method works
+# Part 1 How the method works
 
 ## Step 1 · Where is the answer inside the model?
 
-We ask: `Q: What day is two days after Monday? A:`
+Q: What day is two days after Monday? 
 
-The text goes through 32 layers, one after another. After each layer, every word piece (**token**) has an **inner state**: a list of 4096 numbers. The model predicts the next word from the state of the **last token**, here the `:`. So late in the model, we expect the answer "Wednesday" to be in this one state.
+A:
+- text goes through 32 layers
+- After each layer, every token has an inner state, a list of 4096 numbers
+- the model predicts the next word from the state of the **last token**, here the `:`. So late in the model, we expect the answer "Wednesday" to be in this one state.
 
 ![Reading and overwriting the last inner state](figures/A_read-and-overwrite.png)
 
