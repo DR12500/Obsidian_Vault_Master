@@ -127,7 +127,6 @@ Side note: **Months fail partly for another reason.** On wording 2, the model st
 
 **Question:** if the curve connects the days in a wrong order, does the energy notice?
 
-**What does "order" mean?** A curve connects the seven averages like a connect-the-dots puzzle. Someone has to say which dot comes next:
 - **Right order:** Mon → Tue → Wed → Thu → Fri → Sat → Sun → back to Mon
 - **Our wrong order, on purpose:** Mon → Fri → Wed → Tue → Thu → Sun → Sat → back to Mon
 
@@ -137,7 +136,7 @@ Side note: **Months fail partly for another reason.** On wording 2, the model st
 
 On the wrong curve, the model says Monday → **Saturday → Sunday** → Thursday. We see right away that this is wrong. **Does the energy see it, too?**
 
-**The energy needs a ruler, and the ruler is also a curve through seven averages** (step 4). So someone has to say in which order the ruler connects the days, too. We tried both orders:
+**The energy needs a ruler, and the ruler is also a curve through seven averages**. So someone has to say in which order the ruler connects the days, too. We tried both orders:
 
 ![The same trip, measured with two rulers](figures/5c_two-rulers.png)
 
